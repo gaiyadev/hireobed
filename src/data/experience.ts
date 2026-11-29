@@ -7,7 +7,7 @@ export const experience: Job[] = [
     company: "DigiSpray LLC",
     url: "https://www.digispray.app/",
     location: "Lagos, Nigeria",
-    period: "2025 – Present",
+    period: "2025 – 2026",
     type: "Contract",
     fintech: true,
     summary:

@@ -9,7 +9,7 @@ export const projects: Project[] = [
   {
     slug: "zuka",
     image: "/projects/zuka.jpg",
-    live: "https://getzuka.co/",
+    live: "https://getzuka.ai/",
     name: "Zuka",
     tagline: "A WhatsApp money assistant, in early access in Nigeria.",
     description:
@@ -18,7 +18,15 @@ export const projects: Project[] = [
       "Moving money over chat is convenient but risky: mistakes and duplicate sends are costly. Zuka keeps the convenience and adds an explicit review-and-approve step.",
     role: "Senior Software Engineer, Zuka Solutions Limited · 2025 – 2026",
     verified: true,
-    tech: ["WhatsApp", "FastAPI", "Node.js", "Fastify", "Spring Boot", "React"],
+    tech: [
+      "WhatsApp",
+      "FastAPI",
+      "Node.js",
+      "Fastify",
+      "Spring Boot",
+      "React",
+      "Astro",
+    ],
     architecture: [
       "Conversational layer on WhatsApp, with account and payment services provided by financial partners.",
       "Transfer state tracking so a message retried or delivered twice cannot send money twice.",
