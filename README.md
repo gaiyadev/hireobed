@@ -110,7 +110,7 @@ src/
 
 ## Quality notes
 
-- Lighthouse, production build (measured on the previous design; re-run after the restyle): Accessibility, Best Practices and SEO 100 on every page. Performance 100 on desktop and on case pages; homepage mobile 87–97, varying between runs.
+- Lighthouse 13, production build served locally without compression (Dec 2026): Accessibility, Best Practices and SEO 100 on every page tested. Performance 100 on the homepage (mobile and desktop) and on case pages on desktop; case pages on mobile 92–93, the remainder being React's start-up under the simulated slow CPU. Scores vary a few points between runs.
 - No third-party requests at runtime.
 - Respects `prefers-reduced-motion`. Keyboard navigable, with visible focus states and a skip link.
 - TypeScript is pinned to 6.0 because `typescript-eslint` does not yet support TypeScript 7.
