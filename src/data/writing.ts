@@ -19,7 +19,7 @@ export const series = {
   title: 'Engineering Reliable Financial Systems',
   url: 'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems',
   standfirst:
-    'Building financial software goes beyond writing APIs, connecting payment gateways, or developing applications. It requires a deeper understanding of financial correctness, data consistency, security, scalability, and reliability.',
+    'How a payment should move through a system that can’t afford to lose it or send it twice: idempotency, ledgers, outboxes and reconciliation, written from the systems I’ve built.',
   parts: generated.map(({ title, url, date, minutes }): Article => ({ title, url, date, minutes, ...overrides[url] })),
   /** Written to be read as one running sentence. */
   upcoming: [
@@ -31,7 +31,7 @@ export const series = {
   ],
 }
 
-/** Selected earlier writing on systems fundamentals. */
+/** Selected earlier writing on systems fundamentals. The full archive is linked from the section. */
 export const earlierWriting: Article[] = [
   {
     title: 'Unlocking Data Integrity: A Deep Dive into Relational Databases and ACID Transactions',
@@ -47,15 +47,5 @@ export const earlierWriting: Article[] = [
     title: 'Understanding the Fundamentals of Load Balancing in System Design',
     url: 'https://gaiyaobed.hashnode.dev/understanding-the-fundamentals-of-load-balancing-in-system-design',
     date: 'Nov 2023',
-  },
-  {
-    title: 'Building Your Own Payment Integration: A Beginner’s Guide with PaySwift',
-    url: 'https://gaiyaobed.hashnode.dev/building-your-own-payment-integration-a-beginners-guide-with-payswift',
-    date: 'Dec 2023',
-  },
-  {
-    title: 'Building Reusable CRUD APIs with TypeORM and NestJS',
-    url: 'https://gaiyaobed.hashnode.dev/building-reusable-crud-apis-with-typeorm-and-nestjs',
-    date: 'Feb 2023',
   },
 ]

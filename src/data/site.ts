@@ -43,6 +43,6 @@ export const nav: NavItem[] = [
 /** What a hiring manager should take away in five seconds. */
 export const proofPoints = [
   { label: 'Fintech', value: 'Wallets, ledgers, lending, payments and open banking in Nigeria and the UAE' },
-  { label: 'Scale', value: '100K+ requests per second at 99.9% uptime' },
+  { label: 'Architecture', value: 'Re-engineered WorkNation’s backend and frontend into microservices, plus a large-scale data migration' },
   { label: 'Leadership', value: 'Led a team of seven to eight engineers through WorkNation’s rebuild into microservices' },
 ]

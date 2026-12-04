@@ -97,7 +97,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ['Node.js', 'NestJS', 'AdonisJS', 'PostgreSQL', 'Redis', 'Moodle'],
     image: { src: '/projects/worknation.jpg', src2x: '/projects/worknation@2x.jpg', caption: 'worknation.africa, the public homepage.' },
     teaser:
-      'Led a team of seven to eight developers on Outsource Global’s learning and workforce platform, re-engineered it into microservices, and scaled it to 100K+ requests per second at 99.9% uptime.',
+      'Led a team of seven to eight developers on Outsource Global’s learning and workforce platform, re-engineered it into microservices, and owned its background processing, caching and a large-scale data migration.',
     figures: [
       { value: '100K+', label: 'requests per second' },
       { value: '99.9%', label: 'uptime' },
