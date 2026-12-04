@@ -58,7 +58,6 @@ export interface CaseStudy {
   teaser: string
 }
 
-export interface Principle { title: string; body: string }
 
 export interface Capability {
   discipline: string

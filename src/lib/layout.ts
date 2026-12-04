@@ -12,12 +12,11 @@ export const grid = 'grid grid-cols-1 gap-x-6 lg:grid-cols-12 lg:gap-x-8'
  * scrollbar accurate before a section has rendered. Re-measure if a section changes a lot.
  */
 const sectionHeights: Record<string, [number, number]> = {
-  expertise: [2200, 1080],
-  work: [6000, 3380],
-  writing: [3400, 2320],
-  engineering: [2130, 1160],
+  work: [6000, 3500],
+  writing: [3200, 2200],
   experience: [3300, 2060],
-  contact: [1660, 1130],
+  expertise: [1500, 820],
+  contact: [1500, 1000],
 }
 
 export function deferStyle(id: string): CSSProperties | undefined {

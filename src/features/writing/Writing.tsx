@@ -1,8 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
 import { earlierWriting, series } from '@/data/writing'
 import { site } from '@/data/site'
 import { Section } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
 import { FlowDiagram } from './FlowDiagram'
 
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -11,37 +9,40 @@ export function Writing() {
   return (
     <Section
       id="writing"
-      eyebrow="Writing · an ongoing series"
+      head="Writing"
+      aside="An ongoing series"
       title={series.title}
       description={<p className="italic">“{series.standfirst}”</p>}
-      className="bg-paper-2/50"
     >
-      <Reveal>
-        <div className="card p-5 sm:p-8">
-          <FlowDiagram />
-        </div>
-      </Reveal>
+      <div className="border-y border-rule-strong py-6 sm:py-8">
+        <FlowDiagram />
+      </div>
 
-      <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* The parts as a table of contents, ruled like the record of roles. */}
+      <ol className="mt-12 border-t border-rule-strong">
         {series.parts.map((p, i) => (
-          <Reveal as="li" key={p.url} delay={(i % 4) * 0.04}>
-            <a href={p.url} target="_blank" rel="noreferrer noopener" className="card group flex h-full flex-col p-5">
+          <li key={p.url}>
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-1 border-b border-rule py-4 sm:grid-cols-[4.5rem_1fr_auto] sm:items-baseline"
+            >
               <span className="meta text-accent">Part {String(i + 1).padStart(2, '0')}</span>
-              <span className="mt-2 flex-1 text-[1.12rem] leading-snug tracking-[-0.005em] transition-colors group-hover:text-accent">
+              <span className="text-[1.12rem] leading-snug tracking-[-0.005em] transition-colors group-hover:text-accent">
                 {p.title}
               </span>
-              <span className="meta mt-4 flex items-center justify-between gap-2">
-                {p.note ? `${p.note} · ` : ''}{p.minutes} min · {p.date}
-                <ArrowUpRight size={15} aria-hidden className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <span className="meta col-start-2 sm:col-start-3 sm:text-right">
+                {p.note ? `${p.note} · ` : ''}{p.minutes} min · {p.date} <span aria-hidden className="arrow-ne inline-block">↗</span>
               </span>
               <span className="sr-only">(opens in a new tab)</span>
             </a>
-          </Reveal>
+          </li>
         ))}
       </ol>
 
       <div className="mt-14 grid items-start gap-x-12 gap-y-12 lg:grid-cols-[1.2fr_0.8fr]">
-        <Reveal>
+        <div>
           <div className="border-t border-rule-strong pt-4">
             <h3 className="label">Coming next in the series</h3>
             <ul className="mt-4 grid gap-x-8 gap-y-2.5 md:grid-cols-2">
@@ -58,9 +59,9 @@ export function Writing() {
               Read the series <span aria-hidden className="arrow">→</span>
             </a>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.06}>
+        <div>
           <div className="border-t border-rule-strong pt-4">
             <h3 className="label">Earlier writing</h3>
             <ul className="mt-5 space-y-4">
@@ -78,7 +79,7 @@ export function Writing() {
               Everything else at gaiyaobed.hashnode.dev
             </a>
           </div>
-        </Reveal>
+        </div>
       </div>
     </Section>
   )

@@ -3,10 +3,9 @@ import type { NavItem } from './types'
 export const site = {
   name: 'Obed Mathias Gaiya',
   shortName: 'Obed Gaiya',
-  /** Post-nominal letters, shown after the full name. */
-  designations: ['BSC', 'ACIPM', 'CPMP', 'Dip.FM'],
+  /** Post-nominal letters. Used in structured data only, not set next to the name on the page. */
+  designations: ['BSc', 'ACIPM', 'CPMP', 'Dip.FM'],
   title: 'Senior Software Engineer',
-  positioning: 'Backend & Distributed Systems · Fintech',
   /** The live site serves from www (the bare domain redirects there), so canonical URLs use it too. */
   siteUrl: 'https://www.gaiyaobed.com.ng',
   location: 'Abuja, Nigeria',
@@ -31,25 +30,19 @@ export const hero = {
   headline: 'I build the systems that can’t afford to be wrong',
   intro:
     'I’m Obed Gaiya, a senior software engineer in Abuja. For nine years I’ve designed and built backend systems for lending, payments, payroll and large-scale platforms in Nigeria and the UAE: the kind where a retried request can move money twice and a lost event means a customer never hears back. I design for those cases first.',
-  facts: [
-    { label: 'Currently', value: 'Backend engineer (contract) on GidiDash and Propmo' },
-    { label: 'Focus', value: 'Backend, distributed systems, fintech' },
-    { label: 'Based in', value: 'Abuja, Nigeria. Working with teams anywhere' },
-    { label: 'Available', value: 'For senior engineering roles and contracts' },
-  ],
 }
 
 export const nav: NavItem[] = [
-  { label: 'Expertise', href: '/#expertise' },
   { label: 'Work', href: '/#work' },
   { label: 'Writing', href: '/#writing' },
   { label: 'Experience', href: '/#experience' },
+  { label: 'Expertise', href: '/#expertise' },
   { label: 'Contact', href: '/#contact' },
 ]
 
 /** What a hiring manager should take away in five seconds. */
 export const proofPoints = [
-  'Fintech: wallets, ledgers, lending, payments and open banking in Nigeria and the UAE',
-  'Scale: 100K+ requests per second at 99.9% uptime',
-  'Leadership: led a team of seven to eight engineers through WorkNation’s rebuild into microservices',
+  { label: 'Fintech', value: 'Wallets, ledgers, lending, payments and open banking in Nigeria and the UAE' },
+  { label: 'Scale', value: '100K+ requests per second at 99.9% uptime' },
+  { label: 'Leadership', value: 'Led a team of seven to eight engineers through WorkNation’s rebuild into microservices' },
 ]

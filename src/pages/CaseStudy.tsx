@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react'
 import { caseStudies, caseStudyBySlug } from '@/data/caseStudies'
 import type { CaseStudy as CaseStudyData, TitledNote } from '@/data/types'
-import { site } from '@/data/site'
-import { Reveal } from '@/components/ui/Reveal'
 import { Link } from '@/lib/router'
-import { usePageMeta } from '@/lib/meta'
+import { metaFor, usePageMeta } from '@/lib/meta'
 import { frame, grid } from '@/lib/layout'
 import { cn } from '@/lib/cn'
 import { NotFound } from './NotFound'
@@ -12,10 +10,10 @@ import { NotFound } from './NotFound'
 /** A section of the article: its label sits in the margin and stays in view while you read. */
 function Block({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Reveal as="section" className={cn(grid, 'gap-y-4 border-t border-rule py-12 sm:py-14')}>
+    <section className={cn(grid, 'gap-y-4 border-t border-rule py-12 sm:py-14')}>
       <h2 className="label lg:sticky lg:top-24 lg:col-span-3 lg:self-start">{label}</h2>
       <div className="lg:col-span-7 lg:col-start-4">{children}</div>
-    </Reveal>
+    </section>
   )
 }
 
@@ -88,11 +86,7 @@ function Facts({ c }: { c: CaseStudyData }) {
 
 export function CaseStudy({ slug }: { slug: string }) {
   const c = caseStudyBySlug(slug)
-  usePageMeta({
-    title: c ? `${c.title} · Case study · ${site.shortName}` : `Page not found · ${site.shortName}`,
-    description: c?.dek ?? '',
-    path: `/work/${slug}`,
-  })
+  usePageMeta(metaFor(`/work/${slug}`))
   if (!c) return <NotFound />
 
   const i = caseStudies.indexOf(c)
@@ -124,7 +118,7 @@ export function CaseStudy({ slug }: { slug: string }) {
               width={800}
               height={500}
               decoding="async"
-              className="aspect-[16/9] w-full border border-rule object-cover object-top grayscale transition duration-700 hover:grayscale-0"
+              className="aspect-[16/9] w-full border border-rule object-cover object-top"
             />
             <figcaption className="meta mt-3">{c.image.caption}</figcaption>
           </figure>

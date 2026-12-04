@@ -4,7 +4,6 @@ import { nav, site } from '@/data/site'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useTheme } from '@/hooks/useTheme'
 import { Link, navigate, usePath } from '@/lib/router'
-import { LinkButton } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { frame } from '@/lib/layout'
 
@@ -63,16 +62,11 @@ export function Navbar() {
         )}
       />
       <nav aria-label="Primary" className={cn(frame, 'relative flex h-16 items-center justify-between gap-6')}>
-        <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap" aria-label={`${site.shortName}, home`}>
-          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-md bg-ink font-mono text-[0.7rem] font-medium text-paper">
-            OG
-          </span>
-          <span className="hidden text-[1.2rem] leading-none tracking-[-0.01em] sm:inline">
-            {site.shortName}<span className="text-accent">.</span>
-          </span>
+        <Link href="/" className="whitespace-nowrap text-[1.2rem] leading-none tracking-[-0.01em]" aria-label={`${site.shortName}, home`}>
+          {site.shortName}<span aria-hidden className="text-accent">.</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {nav.map((n) => {
             const isActive = current === n.href.split('#')[1]
             return (
@@ -81,8 +75,8 @@ export function Navbar() {
                   href={n.href}
                   aria-current={isActive ? 'true' : undefined}
                   className={cn(
-                    'rounded-full px-3.5 py-1.5 font-mono text-[0.78rem] transition-colors hover:text-ink',
-                    isActive ? 'bg-paper-2 text-ink' : 'text-ink-3',
+                    'border-b py-1 font-mono text-[0.78rem] transition-colors hover:text-ink',
+                    isActive ? 'border-accent text-ink' : 'border-transparent text-ink-3',
                   )}
                 >
                   {n.label}
@@ -97,14 +91,13 @@ export function Navbar() {
             type="button"
             onClick={toggle}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="grid h-9 w-9 place-items-center rounded-full border border-rule text-ink-3 transition-colors hover:border-accent hover:text-accent"
+            className="grid h-9 w-9 place-items-center text-ink-3 transition-colors hover:text-accent"
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          <LinkButton href="/#contact" className="hidden !py-2 sm:inline-flex">Hire me</LinkButton>
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center rounded-full border border-rule lg:hidden"
+            className="grid h-9 w-9 place-items-center border border-rule lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -116,19 +109,19 @@ export function Navbar() {
       </nav>
 
       <div id="mobile-menu" hidden={!open} className="relative lg:hidden">
-        <ul className={cn(frame, 'flex flex-col gap-1 pb-5')}>
+        <ul className={cn(frame, 'flex flex-col border-t border-rule pb-5')}>
           {nav.map((n) => (
             <li key={n.href}>
               <a
                 href={n.href}
                 onClick={go(n.href)}
-                className="block rounded-lg px-3 py-3 text-[1.3rem] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+                className="block border-b border-rule py-3 text-[1.3rem] text-ink-2 transition-colors hover:text-ink"
               >
                 {n.label}
               </a>
             </li>
           ))}
-          <li className="pt-2">
+          <li className="pt-4">
             <a href="/#contact" onClick={go('/#contact')} className="flex w-full justify-center bg-ink px-5 py-3.5 font-mono text-[0.8rem] tracking-[0.04em] text-paper">
               Get in touch
             </a>

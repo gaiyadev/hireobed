@@ -131,7 +131,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   }
   .mono { font-family: var(--font-mono); }
 
-  /* Running head that opens each homepage section: a label sitting on a full-width rule. */
+  /* Running head that opens each homepage section: an italic label sitting on a full-width rule. */
   .running-head {
     display: flex;
     align-items: baseline;
@@ -140,32 +140,14 @@ a, button { -webkit-tap-highlight-color: transparent; }
     border-top: 1px solid var(--rule-strong);
     padding-top: 0.85rem;
   }
-  /* Ledger close: the double rule under a balanced account. Used once, under the record of roles. */
-  .ledger-close { border-bottom: 3px double var(--rule-strong); }
 
-  /* ---------- Layout pieces: section eyebrow, cards ---------- */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
+  /* ---------- Case-study card: a sheet laid on the page, square-cornered like the buttons ---------- */
   .card {
     border: 1px solid var(--rule);
-    border-radius: 0.75rem;
     background: var(--card);
     transition: border-color 0.25s;
   }
   .card:hover { border-color: var(--rule-strong); }
-  /* Graph paper behind the hero, fading out towards the edges. */
-  .bg-grid {
-    background-image:
-      linear-gradient(var(--rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
-  }
 
   /* ---------- Links ---------- */
   .link {
@@ -198,13 +180,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal-in { opacity: 1; transform: none; }
-
   ::view-transition-old(root) { animation: 220ms ease-in both vt-out; }
   ::view-transition-new(root) { animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both vt-in; }
 }

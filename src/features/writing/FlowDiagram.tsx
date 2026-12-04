@@ -20,8 +20,9 @@ export function FlowDiagram() {
 
   return (
     <figure>
-      <div className="hidden md:block">
-        <svg viewBox="0 0 970 400" role="img" aria-labelledby="flow-title flow-desc" className="h-auto w-full">
+      {/* On narrow screens the drawing keeps a legible size and scrolls sideways. */}
+      <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+        <svg viewBox="0 0 970 400" role="img" aria-labelledby="flow-title flow-desc" className="h-auto w-full min-w-[42rem]">
           <title id="flow-title">The path of a payment through a reliable system</title>
           <desc id="flow-desc">
             A request flows from the client through an API gateway with authentication, to a transaction service that deduplicates with Redis,
@@ -55,7 +56,7 @@ export function FlowDiagram() {
                 />
                 {e.label && (
                   <g transform={`translate(${lx} ${ly})`}>
-                    <rect x="-9" y="-9" width="18" height="18" fill="var(--card)" />
+                    <rect x="-9" y="-9" width="18" height="18" fill="var(--paper)" />
                     <text textAnchor="middle" dy="3.5" fontSize="11" fontFamily="var(--font-mono)" fill={traced ? 'var(--accent)' : 'var(--ink-2)'}>{e.label}</text>
                   </g>
                 )}
@@ -89,10 +90,9 @@ export function FlowDiagram() {
 
       <figcaption className="mt-6">
         <p className="t-small max-w-[70ch] text-ink-2">
-          {/* The drawing only shows from md up; below that the steps stand alone, so no figure number. */}
-          <span className="hidden text-ink md:inline">Fig. 1. </span>The path of a payment through a reliable system, the subject of the
-          series<span className="md:hidden">, in eleven steps</span>.
+          <span className="text-ink">Fig. 1. </span>The path of a payment through a reliable system, the subject of the series.
           <span className="hidden md:inline"> Hover a step below to trace it.</span>
+          <span className="md:hidden"> Tap a step below to trace it; scroll the drawing sideways.</span>
         </p>
         {/* A figure legend, set small in three columns, not another ruled list. */}
         <ol className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3" onMouseLeave={() => setActive(null)}>

@@ -14,8 +14,13 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l)
 }
 
+/** The path being prerendered at build time, where there is no window. */
+let serverPath = '/'
+export const setServerPath = (path: string) => { serverPath = path }
+const readPath = () => (typeof window === 'undefined' ? serverPath : window.location.pathname)
+
 export function usePath() {
-  return useSyncExternalStore(subscribe, () => window.location.pathname)
+  return useSyncExternalStore(subscribe, readPath, readPath)
 }
 
 /** True until the first client-side navigation. Pages use it to honour a #hash only on first load. */
