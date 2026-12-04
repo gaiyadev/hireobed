@@ -1,13 +1,6 @@
 export interface NavItem { label: string; href: string }
 
-export interface Expertise {
-  id: string
-  title: string
-  icon: 'server' | 'wallet' | 'layers' | 'network' | 'container'
-  summary: string
-  points: string[]
-}
-
+/** A project in the "Other work" index (and the source data for case studies). */
 export interface Project {
   slug: string
   name: string
@@ -16,7 +9,7 @@ export interface Project {
   /** The business problem the product solves. */
   problem: string
   role: string
-  /** Set false until you have verified the details; shows a "details pending" note in the UI. */
+  /** Set false until you have verified the details. */
   verified: boolean
   tech: string[]
   /** High-level architecture notes: only what you can stand behind. */
@@ -26,18 +19,61 @@ export interface Project {
   impact: string[]
   github?: string
   live?: string
-  /** Image in /public (e.g. /projects/digispray.jpg), 16:10. A generated placeholder is used otherwise. */
   image?: string
 }
 
-export type TechGlyph = 'chat' | 'sparkles' | 'workflow'
+export interface TitledNote { title: string; body: string }
 
-/** `slug` = brand logo (Simple Icons). `glyph` = generic line icon for concepts that have no logo. */
-export interface TechItem { name: string; slug?: string; glyph?: TechGlyph }
-
-export interface TechCategory { name: string; items: TechItem[] }
+/** Long-form case study. Every statement must trace back to the CV or to facts the owner supplied. */
+export interface CaseStudy {
+  slug: string
+  number: string
+  /** Short domain line shown above the title. */
+  kicker: string
+  company: string
+  companyUrl?: string
+  /** The product's public site. */
+  live?: string
+  title: string
+  /** One-sentence summary under the title. */
+  dek: string
+  role: string
+  period: string
+  /** Omit when it isn't on record. */
+  location?: string
+  team?: string
+  stack: string[]
+  /** Plate image in /public with a caption saying exactly what it shows. */
+  image?: { src: string; src2x?: string; caption: string }
+  context: string[]
+  problem: string[]
+  responsibility: string[]
+  approach: string[]
+  decisions: TitledNote[]
+  tradeoffs: TitledNote[]
+  outcome: string[]
+  /** Verified figures, shown large. Only numbers from the CV. */
+  figures?: Array<{ value: string; label: string }>
+  /** Shown on the homepage teaser. */
+  teaser: string
+}
 
 export interface Principle { title: string; body: string }
+
+export interface Capability {
+  discipline: string
+  summary: string
+  practice: string[]
+  tools: string[]
+}
+
+export interface Article {
+  title: string
+  url: string
+  date: string
+  minutes?: number
+  note?: string
+}
 
 export interface JobPoint {
   /** Short bold lead-in, e.g. "Duplicate-proof payments". */
@@ -51,15 +87,15 @@ export interface Job {
   url?: string
   location: string
   period: string
-  /** Badge next to the title, e.g. "Contract" or "Full time". Omit to show no badge. */
+  /** e.g. "Contract" or "Full time". */
   type?: string
   /** One line on what the product is and why it mattered. */
   summary?: string
-  /** Marks a fintech role: shown with an accent treatment and capability chips. */
   fintech?: boolean
-  /** Domain tag shown next to the role. Defaults to "Fintech" for fintech roles. */
+  /** Domain shown in the experience record. Defaults to "Fintech" for fintech roles. */
   domain?: string
-  /** Money-safety capabilities you actually built in this role. */
+  /** Slug of the case study written about this role, if any. */
+  caseStudy?: string
   capabilities?: string[]
   /** Verified, measurable results only. Never add a number you cannot defend. */
   highlights?: Array<{ value: string; label: string }>
@@ -72,12 +108,19 @@ export interface EarlierRole {
   company: string
   url?: string
   type?: string
-  /** Short green tag next to the title, e.g. "Training" or "Internship". */
+  /** e.g. "Training" or "Internship". */
   tag?: string
   period: string
-  /** Label above the tags: "Stack" for engineering roles, "Taught" for instructor roles. */
+  /** "Stack" for engineering roles, "Taught" for instructor roles. */
   tagsLabel: 'Stack' | 'Taught'
   tech: string[]
+}
+
+/** One education or certification entry. Omit `by` / `period` when unknown. */
+export interface Credential {
+  name: string
+  by?: string
+  period?: string
 }
 
 export interface OpenSourceProject {
@@ -85,12 +128,4 @@ export interface OpenSourceProject {
   description: string
   tech: string[]
   links: Array<{ label: string; href: string; kind: 'github' | 'registry' }>
-}
-
-/** One education or certification entry. Omit `by` / `period` when unknown; the UI simply hides them. */
-export interface Credential {
-  name: string
-  /** Institution (education) or platform (certification). */
-  by?: string
-  period?: string
 }

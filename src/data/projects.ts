@@ -183,7 +183,7 @@ export const projects: Project[] = [
     challenges: [
       "Keeping customers, vendors, and riders in agreement about where a single order stands as it moves through several hands.",
       "Showing a rider's live location to the customer and vendor without hammering the backend with constant polling requests.",
-      "Making sure an order confirmation, vendor notification, or payout email is never silently dropped if the request fails partway through or the mail provider is briefly down, and never sent twice for the same event.",
+      "Making sure an order confirmation, vendor notification, or payout email is never silently dropped if the request fails partway through or the mail provider is briefly down.",
       "Giving vendors and riders settlements and payouts that can be traced back to the specific orders behind them.",
     ],
     solutions: [
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       "Built itemized settlement and payout records derived directly from order and delivery data rather than a running balance.",
     ],
     impact: [
-      "Order, vendor, and payout emails are reliable by construction: a failed request or a down mail provider can no longer cause one to go silently missing or get sent twice.",
+      "Order, vendor, and payout emails are reliable by construction: a failed request or a down mail provider can no longer cause one to go silently missing.",
       "Vendors and riders can check any settlement or payout against the exact orders it came from.",
     ],
   },

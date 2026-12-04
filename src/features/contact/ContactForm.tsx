@@ -1,5 +1,4 @@
-import { useState, type FormEvent } from 'react'
-import { Send } from 'lucide-react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { site } from '@/data/site'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
@@ -19,14 +18,16 @@ function validate(v: Record<Fields, string>): Errors {
   return e
 }
 
-const input = 'w-full rounded-xl border bg-surface-2 px-4 py-3 text-sm outline-none transition placeholder:text-subtle focus:border-accent'
+// Underline-only fields: a form on paper, not a stack of boxes.
+const input =
+  'w-full border-0 border-b bg-transparent px-0 py-2.5 text-[1.05rem] text-ink outline-none transition-colors placeholder:text-ink-3/70 focus:border-ink'
 
-function Field({ id, label, error, children }: { id: Fields; label: string; error?: string; children: React.ReactNode }) {
+function Field({ id, label, error, children }: { id: Fields; label: string; error?: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-muted">{label}</label>
+      <label htmlFor={id} className="label block">{label}</label>
       {children}
-      {error && <p id={`${id}-error`} className="mt-1.5 text-xs text-red-400 [.light_&]:text-red-700">{error}</p>}
+      {error && <p id={`${id}-error`} className="meta mt-1.5 !text-accent">{error}</p>}
     </div>
   )
 }
@@ -71,40 +72,41 @@ export function ContactForm() {
   }
 
   const aria = (id: Fields) => ({ 'aria-invalid': errors[id] ? true : undefined, 'aria-describedby': errors[id] ? `${id}-error` : undefined })
-  const border = (id: Fields) => (errors[id] ? 'border-red-400/70' : 'border-line')
+  const line = (id: Fields) => (errors[id] ? 'border-accent' : 'border-rule-strong')
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4" aria-label="Contact form">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="space-y-7" aria-label="Contact form">
+      <div className="grid gap-7 sm:grid-cols-2">
         <Field id="name" label="Name" error={errors.name}>
-          <input id="name" name="name" autoComplete="name" required className={cn(input, border('name'))} placeholder="Jane Doe" {...aria('name')} />
+          <input id="name" name="name" autoComplete="name" required className={cn(input, line('name'))} {...aria('name')} />
         </Field>
         <Field id="email" label="Email" error={errors.email}>
-          <input id="email" name="email" type="email" autoComplete="email" required className={cn(input, border('email'))} placeholder="jane@company.com" {...aria('email')} />
+          <input id="email" name="email" type="email" autoComplete="email" required className={cn(input, line('email'))} {...aria('email')} />
         </Field>
       </div>
       <Field id="subject" label="Subject" error={errors.subject}>
-        <input id="subject" name="subject" required className={cn(input, border('subject'))} placeholder="Fintech platform build" {...aria('subject')} />
+        <input id="subject" name="subject" required className={cn(input, line('subject'))} {...aria('subject')} />
       </Field>
       <Field id="message" label="Message" error={errors.message}>
-        <textarea id="message" name="message" rows={5} required className={cn(input, border('message'))} placeholder="Tell me about the problem you're solving." {...aria('message')} />
+        <textarea id="message" name="message" rows={4} required className={cn(input, line('message'), 'resize-y')} placeholder="What are you building, and what do you need?" {...aria('message')} />
       </Field>
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-      <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message'} <Send size={15} aria-hidden /></Button>
-      </div>
-      <div role="status" aria-live="polite" className="min-h-5 text-sm">
-        {status === 'sent' && <p className="text-accent">Thanks. Your message was sent and I'll reply by email.</p>}
+      <Button type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending…' : 'Send'} <span aria-hidden className="arrow">→</span>
+      </Button>
+
+      <div role="status" aria-live="polite" className="t-small min-h-6">
+        {status === 'sent' && <p>Thanks. Your message was sent, and I’ll reply by email.</p>}
         {status === 'mailto' && (
-          <p className="text-muted">
-            Your email app should now be open with the message ready to send. Nothing has been sent yet. If it didn't open, email me at{' '}
-            <a className="text-accent underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>.
+          <p className="text-ink-2">
+            Your email app should now be open with the message ready to send. Nothing has been sent yet. If it didn’t open, email me at{' '}
+            <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
         )}
         {status === 'error' && (
-          <p className="text-red-400 [.light_&]:text-red-700">
-            Your message could not be sent. Please try again or email <a className="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>.
+          <p className="text-accent">
+            Your message could not be sent. Please try again, or email <a className="link" href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
         )}
       </div>

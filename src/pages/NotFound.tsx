@@ -1,23 +1,29 @@
 import { useEffect } from 'react'
-import { Button } from '@/components/ui/Button'
+import { LinkButton } from '@/components/ui/Button'
+import { frame } from '@/lib/layout'
 
 export function NotFound() {
   useEffect(() => {
-    document.title = 'Page not found | Obed Gaiya'
+    document.title = 'Page not found · Obed Gaiya'
     const meta = document.createElement('meta')
     meta.name = 'robots'
     meta.content = 'noindex'
     document.head.appendChild(meta)
     return () => meta.remove()
   }, [])
+
   return (
-    <main className="grid min-h-screen place-items-center px-6 text-center">
-      <div>
-        <p className="font-mono text-sm text-accent">HTTP 404</p>
-        <h1 className="mt-3 text-5xl font-semibold tracking-tight">Resource not found</h1>
-        <p className="mx-auto mt-4 max-w-md text-muted">The page you requested doesn't exist or has moved. Nothing was charged and no state was changed.</p>
-        <Button href="/" className="mt-8">Back to home</Button>
+    <section className={`${frame} flex min-h-[80vh] flex-col justify-center pb-24 pt-36`}>
+      <p className="label">Error 404</p>
+      <h1 className="t-h1 mt-6 max-w-[16ch]">
+        This page doesn’t exist<span className="text-accent">.</span>
+      </h1>
+      <p className="t-lead mt-6 max-w-[40ch] text-ink-2">
+        The link may be old, or the address mistyped. Nothing was changed by visiting it.
+      </p>
+      <div className="mt-10">
+        <LinkButton href="/">Back to the homepage <span aria-hidden className="arrow">→</span></LinkButton>
       </div>
-    </main>
+    </section>
   )
 }

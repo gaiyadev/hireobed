@@ -2,7 +2,7 @@ import type { OpenSourceProject } from './types'
 
 // Facts from the repositories and package pages. Add stats only when you want to show them.
 export const openSource = {
-  title: 'Open Source',
+  title: 'Open source',
   note: 'The Fincra Checkout SDKs are community-maintained and not affiliated with Fincra.',
   projects: [
     {

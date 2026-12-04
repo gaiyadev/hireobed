@@ -1,26 +1,31 @@
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 import { cn } from '@/lib/cn'
+import { deferStyle, frame } from '@/lib/layout'
 
 interface Props {
   id: string
   eyebrow: string
-  title: string
-  description?: string
+  title: ReactNode
+  description?: ReactNode
   children: ReactNode
   className?: string
 }
 
+/** Every homepage section opens the same way: a mono eyebrow, a serif title, an optional description. */
 export function Section({ id, eyebrow, title, description, children, className }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn('relative py-24 sm:py-32', className)}>
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn('defer-render relative py-20 sm:py-24', className)}
+      style={deferStyle(id)}
+    >
+      <div className={frame}>
         <Reveal className="mb-14 max-w-3xl">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
-          <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-            {title}
-          </h2>
-          {description && <p className="mt-5 text-lg leading-relaxed text-muted">{description}</p>}
+          <p className="eyebrow mb-4">{eyebrow}</p>
+          <h2 id={`${id}-title`} className="t-h2">{title}</h2>
+          {description && <div className="t-lead mt-6 text-ink-2">{description}</div>}
         </Reveal>
         {children}
       </div>

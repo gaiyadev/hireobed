@@ -1,83 +1,217 @@
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/newsreader/wght.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 @import 'tailwindcss';
 
-/* Design tokens. Dark-first; `.light` on <html> swaps them. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens.
+  Paper and ink, with one accent: the red of the dot in the "Obed." wordmark,
+  which is also the colour of corrections in a ledger. Use it sparingly.
+*/
 :root {
-  --bg: #0a0c0b;
-  --surface: #101311;
-  --surface-2: #151916;
-  --border: rgb(255 255 255 / 0.08);
-  --border-strong: rgb(255 255 255 / 0.16);
-  --fg: #f1f3f2;
-  --muted: #98a19c;
-  --subtle: #848e89;
-  --accent: #34d399;
-  --accent-strong: #10b981;
-  --accent-ink: #04130d;
-  --glass: rgb(16 19 17 / 0.6);
+  --paper: #f3efe6;
+  --paper-2: #e9e3d6;
+  --ink: #17150f;
+  --ink-2: #44403a;
+  --ink-3: #66604f;
+  --rule: rgb(23 21 15 / 0.13);
+  --rule-strong: rgb(23 21 15 / 0.38);
+  --accent: #a8331b;
+  /* Cards sit a shade lighter than the paper, like a sheet laid on a desk. */
+  --card: #f9f6ef;
 }
-.light {
-  --bg: #f7f8f7;
-  --surface: #ffffff;
-  --surface-2: #eff2f0;
-  --border: rgb(10 12 11 / 0.1);
-  --border-strong: rgb(10 12 11 / 0.2);
-  --fg: #0d1210;
-  --muted: #4d5752;
-  --subtle: #5f6964;
-  --accent: #047857;
-  --accent-strong: #065f46;
-  --accent-ink: #ffffff;
-  --glass: rgb(255 255 255 / 0.7);
+.dark {
+  --paper: #13120f;
+  --paper-2: #1c1a16;
+  --ink: #ede7da;
+  --ink-2: #c3bcad;
+  --ink-3: #9a9384;
+  --rule: rgb(237 231 218 / 0.12);
+  --rule-strong: rgb(237 231 218 / 0.34);
+  --accent: #e3684d;
+  --card: #1a1814;
 }
 
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-line: var(--border);
-  --color-line-strong: var(--border-strong);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-subtle: var(--subtle);
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-ink: var(--accent-ink);
-  --color-glass: var(--glass);
+  --color-card: var(--card);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; overflow-x: clip; }
-html.light { color-scheme: light; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+  color-scheme: light;
+}
+html.dark { color-scheme: dark; }
+
 body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s, color 0.3s;
 }
-a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a, button { -webkit-tap-highlight-color: transparent; }
 
-.bg-grid {
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+/* Components layer, so Tailwind utilities (colour, spacing) can override these classes. */
+@layer components {
+  /* ---------- Type system ----------
+     Serif carries the voice (headlines, prose). Mono carries the system (labels, data).
+  */
+  .t-display {
+    font-size: clamp(2.9rem, 1.1rem + 6.4vw, 7.4rem);
+    line-height: 0.94;
+    letter-spacing: -0.028em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .t-h1 {
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-size: clamp(2rem, 1.35rem + 2.3vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 450;
+    text-wrap: balance;
+  }
+  .t-lead {
+    font-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.6rem);
+    line-height: 1.42;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+  .t-body { font-size: 1.125rem; line-height: 1.62; text-wrap: pretty; }
+  .t-small { font-size: 1rem; line-height: 1.55; }
+
+  /* Labels are words, so they are set in the serif: italic, like a journal's running heads.
+     Mono is reserved for data (dates, figures, tools, package names). */
+  .label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .mono { font-family: var(--font-mono); }
+
+  /* Running head that opens each homepage section: a label sitting on a full-width rule. */
+  .running-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 0.85rem;
+  }
+  /* Ledger close: the double rule under a balanced account. Used once, under the record of roles. */
+  .ledger-close { border-bottom: 3px double var(--rule-strong); }
+
+  /* ---------- Layout pieces: section eyebrow, cards ---------- */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card {
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background: var(--card);
+    transition: border-color 0.25s;
+  }
+  .card:hover { border-color: var(--rule-strong); }
+  /* Graph paper behind the hero, fading out towards the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  }
+
+  /* ---------- Links ---------- */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--rule-strong);
+    transition: text-decoration-color 0.2s, color 0.2s;
+  }
+  .link:hover { text-decoration-color: var(--accent); color: var(--ink); }
+
+  /* Arrow that nudges on hover: the one recurring micro-interaction. */
+  .arrow { display: inline-block; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  a:hover > .arrow, button:hover > .arrow { transform: translateX(0.2em); }
+  a:hover > .arrow-ne, button:hover > .arrow-ne { transform: translate(0.12em, -0.12em); }
 }
+
+/* ---------- Rendering ----------
+   Below-the-fold sections skip layout until they approach the viewport. On a long editorial
+   page this halves the first layout on phones. `auto` remembers each section's real size once
+   it has rendered. Content stays in the accessibility tree and find-in-page.
+*/
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cis-m, 1400px);
+}
+@media (min-width: 1024px) {
+  .defer-render { contain-intrinsic-size: auto var(--cis-d, 1400px); }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-in { opacity: 1; transform: none; }
+
+  ::view-transition-old(root) { animation: 220ms ease-in both vt-out; }
+  ::view-transition-new(root) { animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both vt-in; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
-/* Scroll reveal (see Reveal.tsx). Only hidden when JS runs, and never under reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
-  .reveal-in { opacity: 1; transform: none; will-change: auto; }
 }
