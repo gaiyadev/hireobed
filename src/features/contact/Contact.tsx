@@ -7,7 +7,6 @@ const channels = [
   { label: 'LinkedIn', value: 'obed-m-gaiya', href: site.links.linkedin },
   { label: 'GitHub', value: 'gaiyadev', href: site.links.github },
   { label: 'Hashnode', value: 'gaiyaobed.hashnode.dev', href: site.links.blog },
-  { label: 'WhatsApp', value: site.phone, href: site.whatsapp },
 ]
 
 function CopyEmail() {

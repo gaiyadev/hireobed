@@ -18,8 +18,6 @@ export const site = {
   location: 'Abuja, Nigeria',
   availability: 'Available for senior roles and contracts',
   email: 'gaiyaobed94@gmail.com',
-  whatsapp: 'https://wa.me/2347058149795',
-  phone: '+234 705 814 9795',
   links: {
     /** Set to a profile URL (e.g. 'https://x.com/handle') to show an X icon. Hidden while undefined. */
     x: undefined as string | undefined,
