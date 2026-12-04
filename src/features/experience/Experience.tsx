@@ -1,6 +1,6 @@
 import { about } from '@/data/about'
 import { certifications, earlier, education, experience } from '@/data/experience'
-import { site } from '@/data/site'
+import { site, yearsOfExperience } from '@/data/site'
 import type { Credential } from '@/data/types'
 import { Section } from '@/components/ui/Section'
 import { Link } from '@/lib/router'
@@ -52,6 +52,8 @@ function Credentials({ title, items }: { title: string; items: Credential[] }) {
   )
 }
 
+const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 const [lede, ...rest] = about.paragraphs
 
 /** Year of the earliest role, from the record itself. */
@@ -59,7 +61,7 @@ const first = Math.min(...rows.map((r) => parseInt(r.period, 10)).filter(Number.
 
 export function Experience() {
   return (
-    <Section id="experience" head="About & experience" aside={`${first} – present`} title="Nine years of shipping production systems" description={lede}>
+    <Section id="experience" head="About & experience" aside={`${first} – present`} title={`${upperFirst(yearsOfExperience)} years of shipping production systems`} description={lede}>
       <div className="-mt-4 mb-16 max-w-3xl space-y-5">
         {rest.map((p, i) => <p key={i} className="t-body text-ink-2">{p}</p>)}
         <p className="text-ink">

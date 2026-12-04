@@ -1,5 +1,12 @@
 import type { NavItem } from './types'
 
+/** First year writing software professionally. Years of experience are counted from it at build time. */
+const CAREER_START = 2017
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen']
+const years = __BUILD_YEAR__ - CAREER_START
+/** "nine", or the numeral past fifteen. */
+export const yearsOfExperience = NUMBER_WORDS[years] ?? String(years)
+
 export const site = {
   name: 'Obed Mathias Gaiya',
   shortName: 'Obed Gaiya',
@@ -29,7 +36,7 @@ export const site = {
 export const hero = {
   headline: 'I build the systems that can’t afford to be wrong',
   intro:
-    'I’m Obed Gaiya, a senior software engineer in Abuja. For nine years I’ve designed and built backend systems for lending, payments, payroll and large-scale platforms in Nigeria and the UAE: the kind where a retried request can move money twice and a lost event means a customer never hears back. I design for those cases first.',
+    `I’m Obed Gaiya, a senior software engineer in Abuja. For ${yearsOfExperience} years I’ve designed and built backend systems for lending, payments, payroll and large-scale platforms in Nigeria and the UAE: the kind where a retried request can move money twice and a lost event means a customer never hears back. I design for those cases first.`,
 }
 
 export const nav: NavItem[] = [

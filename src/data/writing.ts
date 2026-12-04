@@ -7,7 +7,6 @@ import generated from './series.generated.json'
  */
 const overrides: Record<string, Partial<Article>> = {
   'https://gaiyaobed.hashnode.dev/building-fintech-systems-is-not-just-about-moving-money-it-s-about-trust-consistency-and-reliability': { minutes: 5 },
-  'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems': { note: 'Series introduction' },
 }
 
 /**
@@ -15,12 +14,18 @@ const overrides: Record<string, Partial<Article>> = {
  * The parts come from the Hashnode RSS feed at build time (scripts/fetch-writing.mjs):
  * every post tagged "fintech", oldest first.
  */
+const SERIES_URL = 'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems'
+
+const allParts = generated.map(({ title, url, date, minutes }): Article => ({ title, url, date, minutes, ...overrides[url] }))
+
 export const series = {
   title: 'Engineering Reliable Financial Systems',
-  url: 'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems',
+  url: SERIES_URL,
   standfirst:
     'How a payment should move through a system that can’t afford to lose it or send it twice: idempotency, ledgers, outboxes and reconciliation, written from the systems I’ve built.',
-  parts: generated.map(({ title, url, date, minutes }): Article => ({ title, url, date, minutes, ...overrides[url] })),
+  /** The introduction, listed before the numbered parts whatever its feed date. */
+  intro: allParts.find((p) => p.url === SERIES_URL),
+  parts: allParts.filter((p) => p.url !== SERIES_URL),
   /** Written to be read as one running sentence. */
   upcoming: [
     'payment processing and transaction reliability',

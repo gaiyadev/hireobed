@@ -10,7 +10,7 @@ export function Footer() {
       <div className={cn(frame, 'grid gap-y-6 py-10 sm:grid-cols-2 sm:items-baseline')}>
         <p className="t-small">{site.name}</p>
         <p className="meta sm:text-right">
-          © {new Date().getFullYear()} <span aria-hidden>·</span>{' '}
+          © {__BUILD_YEAR__} <span aria-hidden>·</span>{' '}
           <Link href={`${path}#top`} className="link">Back to top</Link>
         </p>
       </div>

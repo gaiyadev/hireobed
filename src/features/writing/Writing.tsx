@@ -5,6 +5,14 @@ import { FlowDiagram } from './FlowDiagram'
 
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
+// The introduction first, then the numbered parts.
+const entries = [
+  ...(series.intro ? [{ p: series.intro, label: 'Intro' }] : []),
+  ...series.parts.map((p, i) => ({ p, label: `Part ${String(i + 1).padStart(2, '0')}` })),
+]
+// When every post carries the same date (they were published together), the dates say nothing.
+const showDates = new Set(entries.map((e) => e.p.date)).size > 1
+
 export function Writing() {
   return (
     <Section
@@ -20,7 +28,7 @@ export function Writing() {
 
       {/* The parts as a table of contents, ruled like the record of roles. */}
       <ol className="mt-12 border-t border-rule-strong">
-        {series.parts.map((p, i) => (
+        {entries.map(({ p, label }) => (
           <li key={p.url}>
             <a
               href={p.url}
@@ -28,12 +36,12 @@ export function Writing() {
               rel="noreferrer noopener"
               className="group grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-1 border-b border-rule py-4 sm:grid-cols-[4.5rem_1fr_auto] sm:items-baseline"
             >
-              <span className="meta text-accent">Part {String(i + 1).padStart(2, '0')}</span>
+              <span className="meta text-accent">{label}</span>
               <span className="text-[1.12rem] leading-snug tracking-[-0.005em] transition-colors group-hover:text-accent">
                 {p.title}
               </span>
               <span className="meta col-start-2 sm:col-start-3 sm:text-right">
-                {p.note ? `${p.note} · ` : ''}{p.minutes} min · {p.date} <span aria-hidden className="arrow-ne inline-block">↗</span>
+                {p.minutes} min{showDates ? ` · ${p.date}` : ''} <span aria-hidden className="arrow-ne inline-block">↗</span>
               </span>
               <span className="sr-only">(opens in a new tab)</span>
             </a>
