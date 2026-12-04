@@ -89,7 +89,7 @@ export const caseStudies: CaseStudy[] = [
     companyUrl: 'https://www.outsourceglobal.com/',
     live: 'https://www.worknation.africa/',
     title: 'Leading WorkNation through scale and a rebuild',
-    dek: 'Four years as lead engineer on a workforce-development and learning platform: a team of seven to eight developers, a move to microservices, and 100K+ requests per second at 99.9% uptime.',
+    dek: 'Four years as lead engineer on a workforce-development and learning platform: a team of seven to eight developers, a move to microservices, and 99.9% uptime.',
     role: 'Lead Software Engineer (Full time)',
     period: '2021 – 2025',
     location: 'Abuja, Nigeria',
@@ -99,7 +99,6 @@ export const caseStudies: CaseStudy[] = [
     teaser:
       'Led a team of seven to eight developers on Outsource Global’s learning and workforce platform, re-engineered it into microservices, and owned its background processing, caching and a large-scale data migration.',
     figures: [
-      { value: '100K+', label: 'requests per second' },
       { value: '99.9%', label: 'uptime' },
       { value: '40%', label: 'faster API responses, with caching' },
       { value: '60%', label: 'more efficient technical hiring' },

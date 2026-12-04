@@ -141,7 +141,7 @@ export function CaseStudy({ slug }: { slug: string }) {
         )}
 
         {c.figures && (
-          <dl className="mt-16 grid grid-cols-2 border-t border-rule sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="mt-16 grid grid-cols-2 border-t border-rule lg:grid-cols-4">
             {c.figures.map((f) => (
               <div key={f.label} className="flex flex-col border-b border-rule py-6 pr-4">
                 <dt className="meta order-2 mt-2">{f.label}</dt>
