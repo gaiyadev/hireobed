@@ -76,7 +76,7 @@ export function FlowDiagram() {
                   stroke={on && step ? 'var(--accent)' : 'var(--rule-strong)'}
                   strokeDasharray={n.external ? '3 3' : undefined}
                 />
-                <text x={W / 2} y="28" textAnchor="middle" fontSize="15" fill="var(--ink)" fontFamily="var(--font-serif)">{n.label}</text>
+                <text x={W / 2} y="28" textAnchor="middle" fontSize="15" fill="var(--ink)" fontFamily="var(--font-sans)" fontWeight="500">{n.label}</text>
                 <text x={W / 2} y="46" textAnchor="middle" fontSize="9.5" fill="var(--ink-3)" fontFamily="var(--font-mono)">{n.sub}</text>
               </g>
             )

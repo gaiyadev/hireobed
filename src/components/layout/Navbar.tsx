@@ -62,8 +62,8 @@ export function Navbar() {
         )}
       />
       <nav aria-label="Primary" className={cn(frame, 'relative flex h-16 items-center justify-between gap-6')}>
-        <Link href="/" className="whitespace-nowrap text-[1.2rem] leading-none tracking-[-0.01em]" aria-label={`${site.shortName}, home`}>
-          {site.shortName}<span aria-hidden className="text-accent">.</span>
+        <Link href="/" className="whitespace-nowrap text-[1.05rem] font-semibold leading-none tracking-[-0.02em]" aria-label={`${site.shortName}, home`}>
+          {site.shortName}
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">

@@ -34,7 +34,7 @@ export function Contact() {
       title={
         <>
           Email is the fastest way to reach me:{' '}
-          <a href={`mailto:${site.email}`} className="link block italic [overflow-wrap:anywhere]">{site.email}</a>
+          <a href={`mailto:${site.email}`} className="link block text-accent [overflow-wrap:anywhere]">{site.email}</a>
         </>
       }
       description="I’m open to senior engineering roles and contract work, and happy to talk through a system you’re building."

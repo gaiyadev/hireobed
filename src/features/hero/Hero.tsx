@@ -3,18 +3,6 @@ import { LinkButton } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { frame } from '@/lib/layout'
 
-/** Splits the headline so its last word can be set in italic, and its full stop in the accent. */
-function Headline() {
-  const words = hero.headline.split(' ')
-  const last = words.pop()
-  return (
-    <h1 id="hero-title" className="t-h1 max-w-[14ch]">
-      {words.join(' ')} <em className="italic">{last}</em>
-      <span className="text-accent">.</span>
-    </h1>
-  )
-}
-
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="pb-16 pt-28 sm:pt-36 lg:pb-20">
@@ -25,7 +13,7 @@ export function Hero() {
               {site.title} <span aria-hidden>·</span> {site.location} <span aria-hidden>·</span>{' '}
               <span className="text-accent">{site.availability}</span>
             </p>
-            <Headline />
+            <h1 id="hero-title" className="t-h1 max-w-[16ch]">{hero.headline}</h1>
             <p className="t-lead mt-7 max-w-[38rem] text-ink-2">{hero.intro}</p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">

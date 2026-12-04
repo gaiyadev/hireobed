@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { deferStyle, frame } from '@/lib/layout'
+import { nav } from '@/data/site'
 
 interface Props {
   id: string
@@ -16,8 +17,12 @@ interface Props {
   className?: string
 }
 
-/** A homepage section: a running head on a full-width rule, then the title. Sizes vary with the section's weight. */
+/** Section numbers follow the order of the navigation, which follows the page. */
+const numberOf = (id: string) => nav.findIndex((n) => n.href === `/#${id}`) + 1
+
+/** A homepage section: its number and name on a heavy rule, like a specification, then the title. */
 export function Section({ id, head, aside, title, description, major, children, className }: Props) {
+  const n = numberOf(id)
   return (
     <section
       id={id}
@@ -27,7 +32,10 @@ export function Section({ id, head, aside, title, description, major, children, 
     >
       <div className={frame}>
         <div className="running-head">
-          <p className="label">{head}</p>
+          <p className="flex items-baseline gap-3">
+            {n > 0 && <span className="meta text-accent">§{n}</span>}
+            <span className="label text-ink">{head}</span>
+          </p>
           {aside && <p className="meta">{aside}</p>}
         </div>
         <div className={cn('mt-8 max-w-3xl', major ? 'mb-14 max-w-4xl' : 'mb-10')}>

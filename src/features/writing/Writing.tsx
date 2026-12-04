@@ -12,7 +12,7 @@ export function Writing() {
       head="Writing"
       aside="An ongoing series"
       title={series.title}
-      description={<p className="italic">“{series.standfirst}”</p>}
+      description={<p className="border-l-2 border-accent pl-5">{series.standfirst}</p>}
     >
       <div className="border-y border-rule-strong py-6 sm:py-8">
         <FlowDiagram />
