@@ -289,12 +289,12 @@ export const education: Credential[] = [
   {
     name: "Postgraduate Diploma in Project Management",
     by: "The Chartered Institute of Project Management (CIPM)",
-    period: "2018 - 2019",
+    period: "2018 – 2019",
   },
   {
     name: "Diploma in Facility Management",
     by: "Chartered Institute of Contract Project and Facility Management (CICPFM)",
-    period: "2018 - 2019",
+    period: "2018 – 2019",
   },
 ];
 

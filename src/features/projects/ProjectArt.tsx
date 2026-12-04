@@ -1,33 +1,43 @@
-import type { Project } from '@/data/types'
+const lifecycle = ['Origination', 'Approval', 'Disbursement', 'Repayment']
 
-/** Placeholder artwork shown until `project.image` is provided. Deterministic per slug. */
-export function ProjectArt({ project, className }: { project: Project; className?: string }) {
-  if (project.image) {
+interface Props {
+  name: string
+  image?: { src: string; src2x?: string }
+  className?: string
+}
+
+/**
+ * The picture at the top of a project card: a screenshot when there is one.
+ * FracXn's site is offline, so its card shows the loan lifecycle it ran on instead.
+ */
+export function ProjectArt({ name, image, className }: Props) {
+  if (image) {
     return (
       <img
-        src={project.image}
-        alt={`${project.name} website homepage`}
+        src={image.src}
+        srcSet={image.src2x ? `${image.src} 800w, ${image.src2x} 1600w` : undefined}
+        sizes="(min-width: 768px) 42rem, 100vw"
+        alt={`Screenshot of the ${name} website`}
         width={800}
         height={500}
         loading="lazy"
         decoding="async"
-        className={`aspect-[16/10] object-cover object-top ${className ?? ''}`}
+        className={`aspect-[16/10] w-full object-cover object-top ${className ?? ''}`}
       />
     )
   }
-  const seed = [...project.slug].reduce((a, c) => a + c.charCodeAt(0), 0)
-  const bars = Array.from({ length: 14 }, (_, i) => 20 + ((seed * (i + 3) * 7) % 70))
   return (
-    <div className={`relative aspect-[16/10] overflow-hidden bg-surface-2 ${className ?? ''}`} role="img" aria-label={`${project.name} artwork placeholder`}>
-      <svg viewBox="0 0 400 220" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
-        <g fill="var(--accent)" opacity="0.22">
-          {bars.map((h, i) => <rect key={i} x={20 + i * 27} y={200 - h * 1.8} width="14" height={h * 1.8} rx="3" />)}
-        </g>
-        <path d={`M0 ${120 + (seed % 40)} C 100 ${60 + (seed % 50)}, 200 ${170 - (seed % 40)}, 400 ${70 + (seed % 60)}`} stroke="var(--accent)" strokeWidth="1.5" fill="none" opacity="0.6" />
-      </svg>
-      <div className="absolute inset-0 grid place-items-center">
-        <span className="rounded-md border border-line-strong bg-glass px-3 py-1 font-mono text-xs tracking-wider text-fg backdrop-blur">{project.name}</span>
-      </div>
+    <div className={`relative flex aspect-[16/10] w-full flex-col justify-center bg-paper-2 px-6 sm:px-10 ${className ?? ''}`}>
+      <p className="meta">The loan lifecycle</p>
+      <ol aria-label="Loan lifecycle" className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+        {lifecycle.map((step, i) => (
+          <li key={step} className="border-t border-rule-strong pt-3">
+            <span className="meta text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <p className="mt-1 text-[1.2rem] leading-tight tracking-[-0.01em]">{step}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="label mt-6">Alongside invoice financing and factoring, payroll and instant settlement.</p>
     </div>
   )
 }

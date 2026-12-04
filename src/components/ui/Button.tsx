@@ -1,29 +1,38 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { Link } from '@/lib/router'
 import { cn } from '@/lib/cn'
 
-type Variant = 'primary' | 'secondary' | 'ghost'
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:pointer-events-none'
-const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink hover:bg-accent-strong hover:shadow-[0_0_30px_-6px_var(--accent)]',
-  secondary: 'border border-line-strong text-fg hover:border-accent hover:text-accent bg-glass backdrop-blur',
-  ghost: 'text-muted hover:text-fg',
+type Variant = 'solid' | 'line'
+
+const styles: Record<Variant, string> = {
+  // Square corners on purpose: a printed-label feel rather than an app pill.
+  solid:
+    'inline-flex items-center gap-3 bg-ink px-5 py-3.5 font-mono text-[0.8rem] tracking-[0.04em] text-paper transition-colors hover:bg-accent',
+  line:
+    'inline-flex items-center gap-3 border-b border-rule-strong pb-1 font-mono text-[0.8rem] tracking-[0.04em] text-ink transition-colors hover:border-accent hover:text-accent',
 }
 
-type Common = { variant?: Variant; children: ReactNode; className?: string }
-type AsLink = Common & { href: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'children'>
-type AsButton = Common & { href?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>
+interface LinkButtonProps {
+  href: string
+  variant?: Variant
+  children: ReactNode
+  className?: string
+  external?: boolean
+}
 
-export function Button(props: AsLink | AsButton) {
-  const { variant = 'primary', className, children, ...rest } = props
-  const cls = cn(base, variants[variant], className)
-  if (typeof rest.href === 'string') {
-    const external = /^https?:/.test(rest.href)
+/** A call to action rendered as a link. Internal paths use client-side navigation. */
+export function LinkButton({ href, variant = 'solid', children, className, external }: LinkButtonProps) {
+  const cls = cn(styles[variant], className)
+  if (external || /^(https?:|mailto:)/.test(href)) {
     return (
-      <a className={cls} {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer noopener' } : {})}>
         {children}
       </a>
     )
   }
-  return <button className={cls} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>{children}</button>
+  return <Link href={href} className={cls}>{children}</Link>
+}
+
+export function Button({ variant = 'solid', className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+  return <button className={cn(styles[variant], 'disabled:opacity-60', className)} {...rest}>{children}</button>
 }
