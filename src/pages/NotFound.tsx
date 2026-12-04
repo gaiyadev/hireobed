@@ -16,7 +16,7 @@ export function NotFound() {
     <section className={`${frame} flex min-h-[80vh] flex-col justify-center pb-24 pt-36`}>
       <p className="label">Error 404</p>
       <h1 className="t-h1 mt-6 max-w-[16ch]">
-        This page doesn’t exist<span className="text-accent">.</span>
+        This page doesn’t exist
       </h1>
       <p className="t-lead mt-6 max-w-[40ch] text-ink-2">
         The link may be old, or the address mistyped. Nothing was changed by visiting it.

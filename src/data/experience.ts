@@ -169,15 +169,14 @@ export const experience: Job[] = [
     summary:
       "WorkNation, a workforce-development and learning platform serving large-scale user operations.",
     highlights: [
-      { value: "100K+", label: "requests per second" },
       { value: "99.9%", label: "uptime" },
       { value: "40%", label: "faster API responses" },
       { value: "30%", label: "fewer defects" },
     ],
     points: [
       {
-        lead: "Scale",
-        text: "Scaled the platform to 100K+ requests per second at 99.9% uptime.",
+        lead: "Uptime",
+        text: "Kept the platform at 99.9% uptime.",
       },
       {
         lead: "Microservices migration",

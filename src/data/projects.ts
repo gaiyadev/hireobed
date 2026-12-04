@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "Set code review standards and mentored engineers.",
     ],
     impact: [
-      "Scaled to 100K+ requests per second at 99.9% uptime.",
+      "99.9% uptime.",
       "40% faster API response times through caching.",
       "Technical hiring 60% more efficient with the coding challenge platform.",
       "Code review standards reduced defects by 30%.",

@@ -1,19 +1,23 @@
 import type { NavItem } from './types'
 
+/** First year writing software professionally. Years of experience are counted from it at build time. */
+const CAREER_START = 2017
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen']
+const years = __BUILD_YEAR__ - CAREER_START
+/** "nine", or the numeral past fifteen. */
+export const yearsOfExperience = NUMBER_WORDS[years] ?? String(years)
+
 export const site = {
   name: 'Obed Mathias Gaiya',
   shortName: 'Obed Gaiya',
-  /** Post-nominal letters, shown after the full name. */
-  designations: ['BSC', 'ACIPM', 'CPMP', 'Dip.FM'],
+  /** Post-nominal letters. Used in structured data only, not set next to the name on the page. */
+  designations: ['BSc', 'ACIPM', 'CPMP', 'Dip.FM'],
   title: 'Senior Software Engineer',
-  positioning: 'Backend & Distributed Systems · Fintech',
   /** The live site serves from www (the bare domain redirects there), so canonical URLs use it too. */
   siteUrl: 'https://www.gaiyaobed.com.ng',
   location: 'Abuja, Nigeria',
   availability: 'Available for senior roles and contracts',
   email: 'gaiyaobed94@gmail.com',
-  whatsapp: 'https://wa.me/2347058149795',
-  phone: '+234 705 814 9795',
   links: {
     /** Set to a profile URL (e.g. 'https://x.com/handle') to show an X icon. Hidden while undefined. */
     x: undefined as string | undefined,
@@ -30,26 +34,20 @@ export const site = {
 export const hero = {
   headline: 'I build the systems that can’t afford to be wrong',
   intro:
-    'I’m Obed Gaiya, a senior software engineer in Abuja. For nine years I’ve designed and built backend systems for lending, payments, payroll and large-scale platforms in Nigeria and the UAE: the kind where a retried request can move money twice and a lost event means a customer never hears back. I design for those cases first.',
-  facts: [
-    { label: 'Currently', value: 'Backend engineer (contract) on GidiDash and Propmo' },
-    { label: 'Focus', value: 'Backend, distributed systems, fintech' },
-    { label: 'Based in', value: 'Abuja, Nigeria. Working with teams anywhere' },
-    { label: 'Available', value: 'For senior engineering roles and contracts' },
-  ],
+    `I’m Obed Gaiya, a senior software engineer in Abuja. For ${yearsOfExperience} years I’ve designed and built backend systems for lending, payments, payroll and large-scale platforms in Nigeria and the UAE: the kind where a retried request can move money twice and a lost event means a customer never hears back. I design for those cases first.`,
 }
 
 export const nav: NavItem[] = [
-  { label: 'Expertise', href: '/#expertise' },
   { label: 'Work', href: '/#work' },
   { label: 'Writing', href: '/#writing' },
   { label: 'Experience', href: '/#experience' },
+  { label: 'Expertise', href: '/#expertise' },
   { label: 'Contact', href: '/#contact' },
 ]
 
 /** What a hiring manager should take away in five seconds. */
 export const proofPoints = [
-  'Fintech: wallets, ledgers, lending, payments and open banking in Nigeria and the UAE',
-  'Scale: 100K+ requests per second at 99.9% uptime',
-  'Leadership: led a team of seven to eight engineers through WorkNation’s rebuild into microservices',
+  { label: 'Fintech', value: 'Wallets, ledgers, lending, payments and open banking in Nigeria and the UAE' },
+  { label: 'Architecture', value: 'Re-engineered WorkNation’s backend and frontend into microservices, plus a large-scale data migration' },
+  { label: 'Leadership', value: 'Led a team of seven to eight engineers through WorkNation’s rebuild into microservices' },
 ]

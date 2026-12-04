@@ -22,8 +22,7 @@ export function ProjectArt({ name, image, className }: Props) {
         height={500}
         loading="lazy"
         decoding="async"
-        // Muted until hover, so a client's brand colours don't outshout the page; full colour on the case page.
-        className={`aspect-[16/9] w-full object-cover object-top saturate-[0.35] transition duration-500 group-hover:saturate-100 ${className ?? ''}`}
+        className={`aspect-[16/9] w-full object-cover object-top ${className ?? ''}`}
       />
     )
   }

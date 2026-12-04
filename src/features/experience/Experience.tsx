@@ -1,9 +1,8 @@
 import { about } from '@/data/about'
 import { certifications, earlier, education, experience } from '@/data/experience'
-import { site } from '@/data/site'
+import { site, yearsOfExperience } from '@/data/site'
 import type { Credential } from '@/data/types'
 import { Section } from '@/components/ui/Section'
-import { Reveal } from '@/components/ui/Reveal'
 import { Link } from '@/lib/router'
 import { cn } from '@/lib/cn'
 
@@ -53,21 +52,25 @@ function Credentials({ title, items }: { title: string; items: Credential[] }) {
   )
 }
 
+const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 const [lede, ...rest] = about.paragraphs
+
+/** Year of the earliest role, from the record itself. */
+const first = Math.min(...rows.map((r) => parseInt(r.period, 10)).filter(Number.isFinite))
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="About & experience" title="Nine years of shipping production systems" description={lede}>
-      <Reveal className="-mt-4 mb-16 max-w-3xl space-y-5">
+    <Section id="experience" head="About & experience" aside={`${first} – present`} title={`${upperFirst(yearsOfExperience)} years of shipping production systems`} description={lede}>
+      <div className="-mt-4 mb-16 max-w-3xl space-y-5">
         {rest.map((p, i) => <p key={i} className="t-body text-ink-2">{p}</p>)}
         <p className="text-ink">
           <span aria-hidden className="text-ink-3">— </span>
           {site.name}
-          <span className="meta ml-2">{site.designations.join(' · ')}</span>
         </p>
-      </Reveal>
+      </div>
 
-      <Reveal>
+      <div>
         <h3 className="label">The record</h3>
         <div aria-hidden className={cn('mt-3 hidden gap-x-6 border-y border-rule-strong py-2 lg:grid', cols)}>
           {['Period', 'Role', 'Organisation', 'Terms', ''].map((h) => <span key={h} className="label text-[0.9rem]">{h}</span>)}
@@ -92,12 +95,12 @@ export function Experience() {
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
 
-      <Reveal className="mt-14 grid gap-10 md:grid-cols-2">
+      <div className="mt-14 grid gap-10 md:grid-cols-2">
         <Credentials title="Education" items={education} />
         <Credentials title="Certifications" items={certifications} />
-      </Reveal>
+      </div>
     </Section>
   )
 }

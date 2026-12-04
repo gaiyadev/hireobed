@@ -8,16 +8,15 @@ export const grid = 'grid grid-cols-1 gap-x-6 lg:grid-cols-12 lg:gap-x-8'
 
 /**
  * Placeholder heights for sections that render lazily (content-visibility: auto), measured from
- * the real layout as [below 1024px, 1024px and up]. Close estimates keep jump-links and the
+ * the real layout as [below 1024px, 1024px and up], at 390px and 1440px wide. Close estimates keep jump-links and the
  * scrollbar accurate before a section has rendered. Re-measure if a section changes a lot.
  */
 const sectionHeights: Record<string, [number, number]> = {
-  expertise: [2200, 1080],
-  work: [6000, 3380],
-  writing: [3400, 2320],
-  engineering: [2130, 1160],
-  experience: [3300, 2060],
-  contact: [1660, 1130],
+  work: [6000, 3420],
+  writing: [3130, 2160],
+  experience: [2850, 1820],
+  expertise: [1480, 840],
+  contact: [1460, 1100],
 }
 
 export function deferStyle(id: string): CSSProperties | undefined {
