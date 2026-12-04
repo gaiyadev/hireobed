@@ -1,10 +1,8 @@
-import { Check, MapPin } from 'lucide-react'
-import { credibility, hero, proofPoints, site } from '@/data/site'
+import { Check } from 'lucide-react'
+import { hero, proofPoints, site } from '@/data/site'
 import { LinkButton } from '@/components/ui/Button'
-import { SocialLinks } from '@/components/ui/SocialLinks'
 import { cn } from '@/lib/cn'
 import { frame } from '@/lib/layout'
-import { HeroVisual } from './HeroVisual'
 
 /** Splits the headline so its last word can be set in italic, and its full stop in the accent. */
 function Headline() {
@@ -20,26 +18,16 @@ function Headline() {
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-24">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-20">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-80" aria-hidden />
 
       <div className={cn(frame, 'relative')}>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+        <div className="grid items-end gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
           <div>
-            <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="pill pill-accent gap-2 !py-1 !text-[0.72rem]">
-                <span className="relative flex h-2 w-2" aria-hidden>
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                {site.availability}
-              </span>
-              <span className="meta inline-flex items-center gap-1.5">
-                <MapPin size={13} aria-hidden />
-                {site.location}. Working with teams anywhere
-              </span>
-            </div>
-
+            <p className="meta mb-6">
+              {site.location}. Working with teams anywhere <span aria-hidden>·</span>{' '}
+              <span className="text-accent">{site.availability}</span>
+            </p>
             <p className="eyebrow mb-5">{site.title} · Backend &amp; distributed systems · Fintech</p>
             <Headline />
             <p className="t-lead mt-7 max-w-[38rem] text-ink-2">{hero.intro}</p>
@@ -61,20 +49,22 @@ export function Hero() {
                 Read the case studies <span aria-hidden className="arrow">→</span>
               </LinkButton>
             </div>
-            <div className="mt-8"><SocialLinks /></div>
           </div>
 
-          <HeroVisual />
+          {/* A plain portrait, printed into the page: no frame decoration, no motion. */}
+          <figure className="max-w-[15rem] lg:ml-auto lg:max-w-[20rem]">
+            <img
+              src={site.portrait}
+              alt={`Portrait of ${site.name}`}
+              width={460}
+              height={460}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-square w-full border border-rule-strong object-cover mix-blend-multiply dark:mix-blend-normal"
+            />
+            <figcaption className="meta mt-3">{site.name}, {site.designations.join(', ')}</figcaption>
+          </figure>
         </div>
-
-        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule lg:mt-20 lg:grid-cols-4">
-          {credibility.map((c) => (
-            <div key={c.label} className="flex flex-col bg-card p-5 sm:p-6">
-              <dt className="meta order-2 mt-1.5">{c.label}</dt>
-              <dd className="order-1 text-[clamp(1.9rem,1.5rem+1.2vw,2.6rem)] leading-none tracking-[-0.02em] text-ink">{c.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )

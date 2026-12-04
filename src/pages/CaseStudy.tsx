@@ -59,6 +59,15 @@ function Dashes({ items }: { items: string[] }) {
 function Facts({ c }: { c: CaseStudyData }) {
   const rows: Array<[string, ReactNode]> = [
     ['Company', c.companyUrl ? <a href={c.companyUrl} target="_blank" rel="noreferrer noopener" className="link">{c.company}</a> : c.company],
+    ...(c.live
+      ? ([[
+          'Live site',
+          <a href={c.live} target="_blank" rel="noreferrer noopener" className="link">
+            {c.live.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} <span aria-hidden>↗</span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>,
+        ]] as Array<[string, ReactNode]>)
+      : []),
     ['Role', c.role],
     ['Period', c.period],
     ...(c.location ? ([['Location', c.location]] as Array<[string, ReactNode]>) : []),

@@ -5,6 +5,7 @@ export const experience: Job[] = [
   {
     role: "Senior Full-Stack Engineer",
     company: "DigiSpray LLC",
+    caseStudy: "digispray",
     url: "https://www.digispray.app/",
     location: "Lagos, Nigeria",
     period: "2025 – 2026",
@@ -38,6 +39,7 @@ export const experience: Job[] = [
   {
     role: "Senior Software Engineer",
     company: "Zuka Solutions Limited",
+    caseStudy: "zuka",
     url: "https://zuka-solutions.com/",
     location: "Nigeria",
     period: "2025 – 2026",
@@ -71,6 +73,7 @@ export const experience: Job[] = [
   {
     role: "Senior Software Engineer",
     company: "FracXn",
+    caseStudy: "fracxn",
     url: "https://fracxn.com/",
     location: "Dubai, UAE",
     period: "2024 – 2025",
@@ -114,6 +117,7 @@ export const experience: Job[] = [
   {
     role: "Lead Software Engineer",
     company: "Juice Technology",
+    caseStudy: "juiceme",
     url: "https://juiceme.io/",
     location: "Lagos, Nigeria",
     period: "2023 – 2024",
@@ -156,6 +160,7 @@ export const experience: Job[] = [
   {
     role: "Lead Software Engineer",
     company: "Outsource Global",
+    caseStudy: "worknation",
     url: "https://www.outsourceglobal.com/",
     location: "Abuja, Nigeria",
     period: "2021 – 2025",

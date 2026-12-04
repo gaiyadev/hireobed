@@ -1,6 +1,5 @@
 import { ExternalLink, Package } from 'lucide-react'
 import { openSource } from '@/data/openSource'
-import { Badge } from '@/components/ui/Badge'
 import { Reveal } from '@/components/ui/Reveal'
 import { GithubIcon } from '@/components/ui/BrandIcons'
 
@@ -11,14 +10,14 @@ export function OpenSource() {
         <h3 className="t-h3">{openSource.title}</h3>
         <p className="label mt-2">{openSource.note}</p>
       </Reveal>
-      <ul className="mt-8 grid gap-5 md:grid-cols-3">
+      <ul className="mt-8 grid gap-x-10 gap-y-10 md:grid-cols-3">
         {openSource.projects.map((p, i) => (
           <Reveal as="li" key={p.name} delay={i * 0.06}>
-            <div className="card flex h-full flex-col p-6">
+            <div className="flex h-full flex-col border-t border-rule-strong pt-5">
               <p className="mono break-all text-[0.9rem] text-ink">{p.name}</p>
               <p className="t-small mt-3 flex-1 text-ink-2">{p.description}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">{p.tech.map((t) => <Badge key={t}>{t}</Badge>)}</div>
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule pt-4">
+              <p className="meta mt-4">{p.tech.join(' · ')}</p>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                 {p.links.map((l) => (
                   <a
                     key={l.href}

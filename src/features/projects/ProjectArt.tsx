@@ -22,12 +22,13 @@ export function ProjectArt({ name, image, className }: Props) {
         height={500}
         loading="lazy"
         decoding="async"
-        className={`aspect-[16/10] w-full object-cover object-top ${className ?? ''}`}
+        // Muted until hover, so a client's brand colours don't outshout the page; full colour on the case page.
+        className={`aspect-[16/9] w-full object-cover object-top saturate-[0.35] transition duration-500 group-hover:saturate-100 ${className ?? ''}`}
       />
     )
   }
   return (
-    <div className={`relative flex aspect-[16/10] w-full flex-col justify-center bg-paper-2 px-6 sm:px-10 ${className ?? ''}`}>
+    <div className={`relative flex aspect-[16/9] w-full flex-col justify-center bg-paper-2 px-6 sm:px-10 ${className ?? ''}`}>
       <p className="meta">The loan lifecycle</p>
       <ol aria-label="Loan lifecycle" className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
         {lifecycle.map((step, i) => (

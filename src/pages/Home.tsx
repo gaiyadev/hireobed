@@ -3,7 +3,6 @@ import { Hero } from '@/features/hero/Hero'
 import { Expertise } from '@/features/expertise/Expertise'
 import { Projects } from '@/features/projects/Projects'
 import { Writing } from '@/features/writing/Writing'
-import { Stack } from '@/features/stack/Stack'
 import { Philosophy } from '@/features/philosophy/Philosophy'
 import { Experience } from '@/features/experience/Experience'
 import { Contact } from '@/features/contact/Contact'
@@ -31,7 +30,6 @@ export function Home() {
       <Expertise />
       <Projects />
       <Writing />
-      <Stack />
       <Philosophy />
       <Experience />
       <Contact />

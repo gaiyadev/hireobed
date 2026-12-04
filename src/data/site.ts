@@ -43,22 +43,13 @@ export const nav: NavItem[] = [
   { label: 'Expertise', href: '/#expertise' },
   { label: 'Work', href: '/#work' },
   { label: 'Writing', href: '/#writing' },
-  { label: 'Stack', href: '/#stack' },
   { label: 'Experience', href: '/#experience' },
   { label: 'Contact', href: '/#contact' },
-]
-
-/** Facts taken directly from the CV. Do not add numbers that are not in your own records. */
-export const credibility = [
-  { value: '9+', label: 'Years building software' },
-  { value: '100K+', label: 'Requests/sec scaled at WorkNation' },
-  { value: '99.9%', label: 'Platform uptime' },
-  { value: 'NG + UAE', label: 'Fintech delivered in two markets' },
 ]
 
 /** What a hiring manager should take away in five seconds. */
 export const proofPoints = [
   'Fintech: wallets, ledgers, lending, payments and open banking in Nigeria and the UAE',
   'Scale: 100K+ requests per second at 99.9% uptime',
-  'Reliability: idempotent payments, transactional outbox, reconciliation',
+  'Leadership: led a team of seven to eight engineers through WorkNation’s rebuild into microservices',
 ]

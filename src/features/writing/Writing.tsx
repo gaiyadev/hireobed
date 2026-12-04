@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { earlierWriting, series } from '@/data/writing'
 import { site } from '@/data/site'
 import { Section } from '@/components/ui/Section'
@@ -40,16 +40,13 @@ export function Writing() {
         ))}
       </ol>
 
-      <div className="mt-12 grid items-start gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="mt-14 grid items-start gap-x-12 gap-y-12 lg:grid-cols-[1.2fr_0.8fr]">
         <Reveal>
-          <div className="card p-7">
-            <h3 className="eyebrow">Coming next in the series</h3>
-            <ul className="mt-5 grid gap-3 md:grid-cols-2">
+          <div className="border-t border-rule-strong pt-4">
+            <h3 className="label">Coming next in the series</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 md:grid-cols-2">
               {series.upcoming.map((t) => (
-                <li key={t} className="t-small flex gap-3 text-ink-2">
-                  <Check size={16} aria-hidden className="mt-1 shrink-0 text-accent" />
-                  {upper(t)}
-                </li>
+                <li key={t} className="t-small text-ink-2">{upper(t)}</li>
               ))}
             </ul>
             <a
@@ -64,8 +61,8 @@ export function Writing() {
         </Reveal>
 
         <Reveal delay={0.06}>
-          <div className="card p-7">
-            <h3 className="eyebrow">Earlier writing</h3>
+          <div className="border-t border-rule-strong pt-4">
+            <h3 className="label">Earlier writing</h3>
             <ul className="mt-5 space-y-4">
               {earlierWriting.map((a) => (
                 <li key={a.url}>

@@ -18,7 +18,7 @@ export function Section({ id, eyebrow, title, description, children, className }
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn('defer-render relative py-24 sm:py-32', className)}
+      className={cn('defer-render relative py-20 sm:py-24', className)}
       style={deferStyle(id)}
     >
       <div className={frame}>

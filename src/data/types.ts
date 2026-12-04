@@ -32,6 +32,8 @@ export interface CaseStudy {
   kicker: string
   company: string
   companyUrl?: string
+  /** The product's public site. */
+  live?: string
   title: string
   /** One-sentence summary under the title. */
   dek: string
@@ -92,6 +94,8 @@ export interface Job {
   fintech?: boolean
   /** Domain shown in the experience record. Defaults to "Fintech" for fintech roles. */
   domain?: string
+  /** Slug of the case study written about this role, if any. */
+  caseStudy?: string
   capabilities?: string[]
   /** Verified, measurable results only. Never add a number you cannot defend. */
   highlights?: Array<{ value: string; label: string }>
@@ -118,13 +122,6 @@ export interface Credential {
   by?: string
   period?: string
 }
-
-export type TechGlyph = 'chat' | 'sparkles' | 'workflow'
-
-/** `slug` = brand logo (Simple Icons). `glyph` = generic line icon for concepts that have no logo. */
-export interface TechItem { name: string; slug?: string; glyph?: TechGlyph }
-
-export interface TechCategory { name: string; items: TechItem[] }
 
 export interface OpenSourceProject {
   name: string

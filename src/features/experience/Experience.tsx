@@ -4,14 +4,44 @@ import { site } from '@/data/site'
 import type { Credential } from '@/data/types'
 import { Section } from '@/components/ui/Section'
 import { Reveal } from '@/components/ui/Reveal'
-import { Badge } from '@/components/ui/Badge'
-import { JobEntry } from './JobEntry'
+import { Link } from '@/lib/router'
+import { cn } from '@/lib/cn'
 
-function CredentialGroup({ title, items }: { title: string; items: Credential[] }) {
+interface Row {
+  period: string
+  role: string
+  company: string
+  url?: string
+  terms: string
+  caseStudy?: string
+}
+
+// One record for every role, most recent first. The detail lives in the case studies, not here.
+const rows: Row[] = [
+  ...experience.map((j) => ({
+    period: j.period,
+    role: j.role,
+    company: j.company,
+    url: j.url,
+    terms: [j.type, j.domain ?? (j.fintech ? 'Fintech' : undefined)].filter(Boolean).join(', '),
+    caseStudy: j.caseStudy,
+  })),
+  ...earlier.map((e) => ({
+    period: e.period,
+    role: e.role,
+    company: e.company,
+    url: e.url,
+    terms: [e.type, e.tag].filter(Boolean).join(', '),
+  })),
+]
+
+const cols = 'lg:grid-cols-[8.5rem_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.9fr)_7.5rem]'
+
+function Credentials({ title, items }: { title: string; items: Credential[] }) {
   return (
-    <>
-      <h3 className="eyebrow mb-5">{title}</h3>
-      <ul className="space-y-4">
+    <div>
+      <h3 className="label">{title}</h3>
+      <ul className="mt-4 space-y-4">
         {items.map((c) => (
           <li key={c.name}>
             <p className="leading-snug text-ink">{c.name}</p>
@@ -19,7 +49,7 @@ function CredentialGroup({ title, items }: { title: string; items: Credential[] 
           </li>
         ))}
       </ul>
-    </>
+    </div>
   )
 }
 
@@ -37,51 +67,37 @@ export function Experience() {
         </p>
       </Reveal>
 
-      <ol className="relative ml-2 border-l border-rule-strong">
-        {experience.map((job) => (
-          <Reveal as="li" key={`${job.company}-${job.period}`} className="relative pb-8 pl-8 last:pb-0 sm:pl-10">
-            <span
-              aria-hidden
-              className={`absolute -left-[5px] top-8 h-2.5 w-2.5 rounded-full ${job.period.includes('Present') ? 'bg-accent' : 'bg-ink-3'}`}
-            />
-            <JobEntry job={job} current={job.period.includes('Present')} />
-          </Reveal>
-        ))}
-      </ol>
+      <Reveal>
+        <h3 className="label">The record</h3>
+        <div aria-hidden className={cn('mt-3 hidden gap-x-6 border-y border-rule-strong py-2 lg:grid', cols)}>
+          {['Period', 'Role', 'Organisation', 'Terms', ''].map((h) => <span key={h} className="label text-[0.9rem]">{h}</span>)}
+        </div>
+        <ul className="mt-3 border-t border-rule-strong lg:mt-0 lg:border-t-0">
+          {rows.map((r) => (
+            <li key={`${r.company}-${r.period}`} className={cn('grid gap-x-6 gap-y-1 border-b border-rule py-4 lg:items-baseline', cols)}>
+              <span className="meta">{r.period}</span>
+              <span className="text-[1.12rem] leading-snug text-ink">{r.role}</span>
+              <span className="t-small text-ink-2">
+                {r.url ? <a href={r.url} target="_blank" rel="noreferrer noopener" className="link">{r.company}</a> : r.company}
+                <span className="text-ink-3 lg:hidden">{r.terms && ` · ${r.terms}`}</span>
+              </span>
+              <span className="t-small hidden text-ink-3 lg:block">{r.terms}</span>
+              <span className="lg:text-right">
+                {r.caseStudy && (
+                  <Link href={`/work/${r.caseStudy}`} className="link font-mono text-[0.78rem] text-ink">
+                    Case study<span className="sr-only">: {r.company}</span> <span aria-hidden className="arrow">→</span>
+                  </Link>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
-      <div className="mt-16 grid items-start gap-5 md:grid-cols-2">
-        <Reveal>
-          <div className="card p-6">
-            <h3 className="eyebrow mb-5">Earlier experience</h3>
-            <ul className="space-y-7">
-              {earlier.map((e) => (
-                <li key={e.company}>
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                    <p className="leading-snug text-ink">{e.role}</p>
-                    {e.tag && <Badge tone="accent">{e.tag}</Badge>}
-                  </div>
-                  <p className="t-small mt-0.5 text-ink-2">
-                    {e.url ? <a href={e.url} target="_blank" rel="noreferrer noopener" className="link">{e.company}</a> : e.company}
-                    {e.type && ` · ${e.type}`} · <span className="meta">{e.period}</span>
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className="label mr-1.5">{e.tagsLabel}</span>
-                    {e.tech.map((t) => <Badge key={t}>{t}</Badge>)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <div className="card p-6">
-            <CredentialGroup title="Education" items={education} />
-            <div className="mt-6 border-t border-rule pt-6">
-              <CredentialGroup title="Certifications" items={certifications} />
-            </div>
-          </div>
-        </Reveal>
-      </div>
+      <Reveal className="mt-14 grid gap-10 md:grid-cols-2">
+        <Credentials title="Education" items={education} />
+        <Credentials title="Certifications" items={certifications} />
+      </Reveal>
     </Section>
   )
 }

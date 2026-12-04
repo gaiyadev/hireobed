@@ -143,7 +143,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* Ledger close: the double rule under a balanced account. Used once, under the record of roles. */
   .ledger-close { border-bottom: 3px double var(--rule-strong); }
 
-  /* ---------- Layout pieces: section eyebrow, cards, pills ---------- */
+  /* ---------- Layout pieces: section eyebrow, cards ---------- */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -158,23 +158,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
     transition: border-color 0.25s;
   }
   .card:hover { border-color: var(--rule-strong); }
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--paper);
-    padding: 0.1rem 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    line-height: 1.6;
-    color: var(--ink-3);
-  }
-  .pill-accent {
-    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-    background: color-mix(in srgb, var(--accent) 8%, transparent);
-    color: var(--accent);
-  }
   /* Graph paper behind the hero, fading out towards the edges. */
   .bg-grid {
     background-image:
@@ -225,14 +208,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   ::view-transition-old(root) { animation: 220ms ease-in both vt-out; }
   ::view-transition-new(root) { animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both vt-in; }
 }
-/* Hero portrait: a slowly turning orbit and nodes that pulse in turn. Transform/opacity only. */
-@media (prefers-reduced-motion: no-preference) {
-  .orbit { animation: orbit 120s linear infinite; transform-origin: 200px 200px; }
-  .node-pulse { animation: node-pulse 3s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
-}
-@keyframes orbit { to { transform: rotate(360deg); } }
-@keyframes node-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(4); opacity: 0; } }
-
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
 
