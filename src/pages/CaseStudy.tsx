@@ -61,7 +61,7 @@ function Facts({ c }: { c: CaseStudyData }) {
     ['Company', c.companyUrl ? <a href={c.companyUrl} target="_blank" rel="noreferrer noopener" className="link">{c.company}</a> : c.company],
     ['Role', c.role],
     ['Period', c.period],
-    ['Location', c.location],
+    ...(c.location ? ([['Location', c.location]] as Array<[string, ReactNode]>) : []),
     ...(c.team ? ([['Team', c.team]] as Array<[string, ReactNode]>) : []),
     ['Stack', c.stack.join(', ')],
   ]

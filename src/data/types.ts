@@ -37,7 +37,8 @@ export interface CaseStudy {
   dek: string
   role: string
   period: string
-  location: string
+  /** Omit when it isn't on record. */
+  location?: string
   team?: string
   stack: string[]
   /** Plate image in /public with a caption saying exactly what it shows. */

@@ -1,41 +1,26 @@
 import type { Article } from './types'
+import generated from './series.generated.json'
 
 /**
- * Real articles from gaiyaobed.hashnode.dev (checked against the RSS feed).
- * The "upcoming" topics are quoted from the series introduction, not invented titles.
+ * Hand-kept details the feed can't provide, keyed by post URL. Anything set here wins over
+ * the fetched values (e.g. Hashnode's own reading time when the estimate is off by a minute).
+ */
+const overrides: Record<string, Partial<Article>> = {
+  'https://gaiyaobed.hashnode.dev/building-fintech-systems-is-not-just-about-moving-money-it-s-about-trust-consistency-and-reliability': { minutes: 5 },
+  'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems': { note: 'Series introduction' },
+}
+
+/**
+ * The series title, standfirst and "upcoming" topics are written by hand.
+ * The parts come from the Hashnode RSS feed at build time (scripts/fetch-writing.mjs):
+ * every post tagged "fintech", oldest first.
  */
 export const series = {
   title: 'Engineering Reliable Financial Systems',
   url: 'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems',
   standfirst:
     'Building financial software goes beyond writing APIs, connecting payment gateways, or developing applications. It requires a deeper understanding of financial correctness, data consistency, security, scalability, and reliability.',
-  parts: [
-    {
-      title: 'Building Fintech Systems Is Not Just About Moving Money: It’s About Trust, Consistency and Reliability',
-      url: 'https://gaiyaobed.hashnode.dev/building-fintech-systems-is-not-just-about-moving-money-it-s-about-trust-consistency-and-reliability',
-      date: '3 Dec 2026',
-      minutes: 5,
-    },
-    {
-      title: 'Engineering Reliable Financial Systems',
-      url: 'https://gaiyaobed.hashnode.dev/engineering-reliable-financial-systems',
-      date: '3 Dec 2026',
-      minutes: 1,
-      note: 'Series introduction',
-    },
-    {
-      title: 'Understanding Double-Entry Ledger Systems: How to Build a Reliable Financial Record-Keeping Engine',
-      url: 'https://gaiyaobed.hashnode.dev/understanding-double-entry-ledger-systems-how-to-build-a-reliable-financial-record-keeping-engine',
-      date: '3 Dec 2026',
-      minutes: 30,
-    },
-    {
-      title: 'Designing a Scalable Digital Wallet System: From Account Creation to Transfers, Balances and Transaction History',
-      url: 'https://gaiyaobed.hashnode.dev/designing-a-scalable-digital-wallet-system-from-account-creation-to-transfers-balances-and-transaction-history',
-      date: '3 Dec 2026',
-      minutes: 25,
-    },
-  ] satisfies Article[],
+  parts: generated.map(({ title, url, date, minutes }): Article => ({ title, url, date, minutes, ...overrides[url] })),
   /** Written to be read as one running sentence. */
   upcoming: [
     'payment processing and transaction reliability',

@@ -1,5 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
-import type { CaseStudy, Project } from '@/data/types'
+import type { CaseStudy } from '@/data/types'
 import { Badge } from '@/components/ui/Badge'
 import { Link } from '@/lib/router'
 import { cn } from '@/lib/cn'
@@ -30,36 +29,6 @@ export function CaseStudyCard({ c, wide }: { c: CaseStudy; wide?: boolean }) {
         >
           Read the case study<span className="sr-only">: {c.title}</span> <span aria-hidden className="arrow">→</span>
         </Link>
-      </div>
-    </article>
-  )
-}
-
-/** Other work: no write-up, so the card links out to the live product. */
-export function ProjectCard({ p, meta }: { p: Project; meta: string }) {
-  return (
-    <article className="card group relative flex h-full flex-col overflow-hidden">
-      <ProjectArt name={p.name} image={p.image ? { src: p.image } : undefined} className="border-b border-rule" />
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-[1.45rem] leading-tight tracking-[-0.01em]">{p.name}</h3>
-        <p className="mt-1 text-accent">{p.tagline}</p>
-        <p className="t-small mt-3 flex-1 text-ink-2">{p.description}</p>
-        <p className="meta mt-4">{meta}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {p.tech.map((t) => <Badge key={t}>{t}</Badge>)}
-        </div>
-        {p.live && (
-          <a
-            href={p.live}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="mt-6 inline-flex items-center gap-1.5 self-start font-mono text-[0.8rem] text-ink transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
-          >
-            Visit {p.live.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-            <ArrowUpRight size={15} aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        )}
       </div>
     </article>
   )

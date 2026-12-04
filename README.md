@@ -43,15 +43,17 @@ All copy lives in `src/data/`. Components contain no portfolio content.
 | --- | --- |
 | `site.ts` | Name, positioning, hero copy and facts, contact details, links, nav |
 | `philosophy.ts` | Engineering principles |
-| `caseStudies.ts` | The three long-form case studies (each gets a page and a homepage feature) |
-| `workIndex.ts` | "Other work" and open-source rows under the case studies |
+| `caseStudies.ts` | The long-form case studies (each gets a page and a homepage card), in display order |
 | `capabilities.ts` | Capabilities by discipline |
-| `writing.ts` | The *Engineering Reliable Financial Systems* series and earlier articles (real Hashnode URLs) |
+| `writing.ts` | The *Engineering Reliable Financial Systems* series (title, standfirst, upcoming topics, per-post overrides) and the hand-picked earlier articles |
+| `series.generated.json` | The series posts, fetched from Hashnode. Generated; don't edit by hand (use the overrides in `writing.ts`) |
 | `about.ts`, `experience.ts` | About copy; the record of roles, education and certifications |
 | `fintech.ts` | Data for Fig. 1, the payment-path diagram |
 | `projects.ts` | Fuller write-ups for the index projects. Not rendered; promote one into `caseStudies.ts` to give it a page |
 
-**Rules for content:** only publish what can be defended. No metric appears unless it is in the CV. When a new article is published, add it to `writing.ts`. When a case study is added, add its URL to `public/sitemap.xml`.
+**Rules for content:** only publish what can be defended. No metric appears unless it is in the CV. When a case study is added, add its URL to `public/sitemap.xml`.
+
+**Writing series updates itself.** Every build runs `scripts/fetch-writing.mjs` (npm `prebuild`), which reads `https://gaiyaobed.hashnode.dev/rss.xml` and adds any post tagged `fintech` to `series.generated.json`. A new post appears on the next deploy; `npm run writing` refreshes it locally. If Hashnode is unreachable the build keeps the saved posts. The series title, standfirst and "Coming next" topics are still edited by hand in `writing.ts`, as is "Earlier writing".
 
 **Images:** case-study plates live in `public/projects/` as `name.jpg` (800px) plus an optional `name@2x.jpg` (1600px), referenced from `caseStudies.ts`.
 

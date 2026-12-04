@@ -29,7 +29,8 @@ export function HeroVisual() {
           height={460}
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover grayscale contrast-[1.04] mix-blend-multiply dark:mix-blend-normal dark:opacity-90"
+          // Full colour. Multiply only melts the photo's white backdrop into the card in light mode.
+          className="h-full w-full object-cover mix-blend-multiply dark:mix-blend-normal"
         />
       </div>
     </div>
