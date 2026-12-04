@@ -24,6 +24,8 @@ export interface Project {
 
 export interface TitledNote { title: string; body: string }
 
+export type CaseSection = 'context' | 'problem' | 'responsibility' | 'approach' | 'decisions' | 'tradeoffs' | 'outcome'
+
 /** Long-form case study. Every statement must trace back to the CV or to facts the owner supplied. */
 export interface CaseStudy {
   slug: string
@@ -45,13 +47,16 @@ export interface CaseStudy {
   stack: string[]
   /** Plate image in /public with a caption saying exactly what it shows. */
   image?: { src: string; src2x?: string; caption: string }
+  /** Which sections the write-up has, in what order, under what heading. Each project tells its own story. */
+  sections: Array<[CaseSection, string]>
   context: string[]
   problem: string[]
   responsibility: string[]
   approach: string[]
   decisions: TitledNote[]
   tradeoffs: TitledNote[]
-  outcome: string[]
+  /** Omit when it would only repeat the approach or the figures. */
+  outcome?: string[]
   /** Verified figures, shown large. Only numbers from the CV. */
   figures?: Array<{ value: string; label: string }>
   /** Shown on the homepage teaser. */

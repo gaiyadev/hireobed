@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { caseStudies, caseStudyBySlug } from '@/data/caseStudies'
-import type { CaseStudy as CaseStudyData, TitledNote } from '@/data/types'
+import type { CaseSection, CaseStudy as CaseStudyData, TitledNote } from '@/data/types'
 import { Link } from '@/lib/router'
 import { metaFor, usePageMeta } from '@/lib/meta'
 import { frame, grid } from '@/lib/layout'
@@ -84,6 +84,22 @@ function Facts({ c }: { c: CaseStudyData }) {
   )
 }
 
+function sectionBody(c: CaseStudyData, key: CaseSection): ReactNode {
+  switch (key) {
+    case 'context':
+    case 'problem':
+    case 'approach':
+      return <Prose paragraphs={c[key]} />
+    case 'responsibility':
+      return <Dashes items={c.responsibility} />
+    case 'outcome':
+      return <Dashes items={c.outcome ?? []} />
+    case 'decisions':
+    case 'tradeoffs':
+      return <Notes items={c[key]} />
+  }
+}
+
 export function CaseStudy({ slug }: { slug: string }) {
   const c = caseStudyBySlug(slug)
   usePageMeta(metaFor(`/work/${slug}`))
@@ -136,13 +152,7 @@ export function CaseStudy({ slug }: { slug: string }) {
         )}
 
         <div className="mt-16">
-          <Block label="Context"><Prose paragraphs={c.context} /></Block>
-          <Block label="The problem"><Prose paragraphs={c.problem} /></Block>
-          <Block label="My responsibility"><Dashes items={c.responsibility} /></Block>
-          <Block label="Technical approach"><Prose paragraphs={c.approach} /></Block>
-          <Block label="Engineering decisions"><Notes items={c.decisions} /></Block>
-          <Block label="Challenges and trade-offs"><Notes items={c.tradeoffs} /></Block>
-          <Block label="Outcome"><Dashes items={c.outcome} /></Block>
+          {c.sections.map(([key, label]) => <Block key={key} label={label}>{sectionBody(c, key)}</Block>)}
         </div>
 
         {next && next !== c && (
