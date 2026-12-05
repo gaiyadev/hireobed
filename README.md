@@ -59,7 +59,7 @@ All copy lives in `src/data/`. Components contain no portfolio content.
 
 **Writing series updates itself.** Every build runs `scripts/fetch-writing.mjs` (npm `prebuild`), which reads `https://gaiyaobed.hashnode.dev/rss.xml` and adds any post tagged `fintech` to `series.generated.json`. A new post appears on the next deploy; `npm run writing` refreshes it locally. If Hashnode is unreachable the build keeps the saved posts. The series title, standfirst and "Coming next" topics are still edited by hand in `writing.ts`, as is "Earlier writing". The series introduction is always listed first, as "Intro"; dates are hidden when every post has the same one.
 
-**CV download:** the PDF lives at `public/obed-gaiya-cv.pdf` and downloads as `Obed-Gaiya-CV.pdf` from three places: the hero, beside "The record" in Experience, and the Contact list. The path, file name and label are in `site.cv` (`src/data/site.ts`). Use the public version of the CV, without phone numbers. The build fails if the file is missing or isn't a PDF, so the links can't break. To update the CV, replace the file and redeploy.
+**CV download:** the PDF lives at `public/obed-gaiya-cv.pdf` and downloads as `Obed-Gaiya-CV.pdf` from three places: the hero, beside "The record" in Experience, and the Contact list. The path, file name and label are in `site.cv` (`src/data/site.ts`). The file is public, so everything in it, phone numbers included, can be downloaded by anyone. The build fails if the file is missing or isn't a PDF, so the links can't break. To update the CV, replace the file and redeploy.
 
 **Images:** case-study plates live in `public/projects/` as `name.jpg` (800px) plus an optional `name@2x.jpg` (1600px), referenced from `caseStudies.ts`.
 
