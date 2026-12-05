@@ -18,11 +18,15 @@ interface LinkButtonProps {
   children: ReactNode
   className?: string
   external?: boolean
+  /** Download the target under this file name instead of navigating to it (e.g. the CV). */
+  download?: string
 }
 
 /** A call to action rendered as a link. Internal paths use client-side navigation. */
-export function LinkButton({ href, variant = 'solid', children, className, external }: LinkButtonProps) {
+export function LinkButton({ href, variant = 'solid', children, className, external, download }: LinkButtonProps) {
   const cls = cn(styles[variant], className)
+  // A plain anchor: the client router would otherwise treat a /file.pdf path as a page.
+  if (download) return <a href={href} download={download} className={cls}>{children}</a>
   if (external || /^(https?:|mailto:)/.test(href)) {
     return (
       <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer noopener' } : {})}>

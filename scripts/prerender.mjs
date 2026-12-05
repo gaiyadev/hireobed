@@ -11,6 +11,12 @@ const dist = new URL('../dist/', import.meta.url)
 const ssrDir = new URL('../dist-ssr/', import.meta.url)
 const { render, routes, metaFor, site } = await import(new URL('entry-server.js', ssrDir).href)
 
+// The site links to the CV from three places; refuse to build if the file isn't there to download.
+const cvFile = new URL(site.cv.href.slice(1), dist)
+const cv = await readFile(cvFile).catch(() => null)
+if (!cv) throw new Error(`prerender: CV not found. Put the PDF at public${site.cv.href} (linked from site.cv in src/data/site.ts).`)
+if (cv.subarray(0, 5).toString() !== '%PDF-') throw new Error(`prerender: public${site.cv.href} is not a PDF.`)
+
 const template = await readFile(new URL('index.html', dist), 'utf8')
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

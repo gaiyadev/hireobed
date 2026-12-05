@@ -71,7 +71,12 @@ export function Experience() {
       </div>
 
       <div>
-        <h3 className="label">The record</h3>
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="label">The record</h3>
+          <a href={site.cv.href} download={site.cv.filename} className="link font-mono text-[0.78rem] text-ink">
+            {site.cv.label} (PDF)
+          </a>
+        </div>
         <div aria-hidden className={cn('mt-3 hidden gap-x-6 border-y border-rule-strong py-2 lg:grid', cols)}>
           {['Period', 'Role', 'Organisation', 'Terms', ''].map((h) => <span key={h} className="label text-[0.9rem]">{h}</span>)}
         </div>

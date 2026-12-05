@@ -19,6 +19,9 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
               <LinkButton href="/#work">Read the case studies</LinkButton>
               <LinkButton href="/#contact" variant="line">Get in touch</LinkButton>
+              <LinkButton href={site.cv.href} download={site.cv.filename} variant="line">
+                {site.cv.label} <span className="text-ink-3">(PDF)</span>
+              </LinkButton>
             </div>
           </div>
 

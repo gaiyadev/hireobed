@@ -26,6 +26,11 @@ export const site = {
     blog: 'https://gaiyaobed.hashnode.dev',
   },
   portrait: '/portrait.jpg',
+  /**
+   * The downloadable CV: put the PDF at public/obed-gaiya-cv.pdf. The public version leaves out phone
+   * numbers. The build fails if the file is missing (scripts/prerender.mjs), so the link can't 404.
+   */
+  cv: { href: '/obed-gaiya-cv.pdf', filename: 'Obed-Gaiya-CV.pdf', label: 'Download CV' },
   /** Set VITE_FORM_ENDPOINT (Formspree, Getform...). Falls back to opening the visitor's mail client. */
   formEndpoint: (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || undefined,
 }

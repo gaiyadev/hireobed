@@ -3,10 +3,11 @@ import { site } from '@/data/site'
 import { Section } from '@/components/ui/Section'
 import { ContactForm } from './ContactForm'
 
-const channels = [
+const channels: Array<{ label: string; value: string; href: string; download?: string }> = [
   { label: 'LinkedIn', value: 'obed-m-gaiya', href: site.links.linkedin },
   { label: 'GitHub', value: 'gaiyadev', href: site.links.github },
   { label: 'Hashnode', value: 'gaiyaobed.hashnode.dev', href: site.links.blog },
+  { label: 'CV', value: `${site.cv.label} (PDF)`, href: site.cv.href, download: site.cv.filename },
 ]
 
 function CopyEmail() {
@@ -44,12 +45,11 @@ export function Contact() {
         <div className="border-t border-rule-strong pt-6">
           <h3 className="t-h3">Elsewhere</h3>
           <ul className="mt-5 divide-y divide-rule border-y border-rule">
-            {channels.map(({ label, value, href }) => (
+            {channels.map(({ label, value, href, download }) => (
               <li key={label}>
                 <a
                   href={href}
-                  target="_blank"
-                  rel="noreferrer noopener"
+                  {...(download ? { download } : { target: '_blank', rel: 'noreferrer noopener' })}
                   className="group grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-x-4 py-3.5"
                 >
                   <span className="label">{label}</span>
