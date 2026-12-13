@@ -36,6 +36,8 @@ Set like an engineering specification: white paper, black ink, numbered sections
 
 Every route is prerendered to static HTML at build time (`src/entry-server.tsx`, `scripts/prerender.mjs`), so crawlers and link previews get the full page; the client then hydrates it.
 
+**Navigation:** from 1024px up, the section links sit in the top bar. Below that, a fixed bottom bar (`BottomNav`) carries them within thumb reach: numbered like the running heads, the current section marked with the accent rule, clear of the iPhone home indicator, and hidden while a form field has the keyboard open. The page is padded by the bar's height (`--bottom-nav-h` in `index.css`) so nothing sits behind it.
+
 Routing is a ~200-line module (`src/lib/router.tsx`) using the History API: client-side links, View Transitions where supported, and scroll restoration on Back/Forward.
 
 ## Where to edit content
@@ -100,7 +102,7 @@ The output is the `dist/` folder.
 
 ```
 src/
-  components/layout/   Navbar, Footer
+  components/layout/   Navbar, Footer, BottomNav
   components/ui/       Section, Button, BackToTop, BrandIcons
   features/<section>/  One folder per homepage section
   pages/               Home, CaseStudy, NotFound

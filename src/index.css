@@ -56,6 +56,20 @@ html {
 }
 html.dark { color-scheme: dark; }
 
+/* ---------- Bottom navigation (below 1024px) ----------
+   The bar's height, plus the home-indicator inset on phones that have one (needs viewport-fit=cover).
+   The page is padded by the same amount so the footer and jump targets are never hidden behind it.
+*/
+:root { --bottom-nav-h: 3.75rem; }
+.bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 1023.98px) {
+  html { scroll-padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); }
+}
+@media print {
+  body { padding-bottom: 0; }
+}
+
 body {
   background: var(--paper);
   color: var(--ink);

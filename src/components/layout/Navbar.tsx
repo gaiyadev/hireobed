@@ -1,22 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { nav, site } from '@/data/site'
-import { useActiveSection } from '@/hooks/useActiveSection'
+import { useCurrentSection } from '@/hooks/useCurrentSection'
 import { useTheme } from '@/hooks/useTheme'
-import { Link, navigate, usePath } from '@/lib/router'
+import { Link } from '@/lib/router'
 import { cn } from '@/lib/cn'
 import { frame } from '@/lib/layout'
 
-const sectionIds = nav.map((n) => n.href.split('#')[1]!)
-const noSections: string[] = []
-
+/** Top bar: wordmark and theme toggle everywhere; the section links from 1024px up (below that, BottomNav has them). */
 export function Navbar() {
-  const path = usePath()
-  const onHome = path === '/'
-  const active = useActiveSection(onHome ? sectionIds : noSections)
-  const current = onHome ? active : path.startsWith('/work/') ? 'work' : ''
+  const current = useCurrentSection()
   const { theme, toggle } = useTheme()
-  const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -35,21 +29,7 @@ export function Navbar() {
     }
   }, [])
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
-
-  // Close the menu first, then scroll on the next frame so the collapsing menu can't cancel it.
-  const go = (href: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
-    setOpen(false)
-    requestAnimationFrame(() => navigate(href))
-  }
-
-  const solid = scrolled || open
+  const solid = scrolled
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -95,39 +75,8 @@ export function Navbar() {
           >
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          <button
-            type="button"
-            className="grid h-9 w-9 place-items-center border border-rule lg:hidden"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
         </div>
       </nav>
-
-      <div id="mobile-menu" hidden={!open} className="relative lg:hidden">
-        <ul className={cn(frame, 'flex flex-col border-t border-rule pb-5')}>
-          {nav.map((n) => (
-            <li key={n.href}>
-              <a
-                href={n.href}
-                onClick={go(n.href)}
-                className="block border-b border-rule py-3 text-[1.3rem] text-ink-2 transition-colors hover:text-ink"
-              >
-                {n.label}
-              </a>
-            </li>
-          ))}
-          <li className="pt-4">
-            <a href="/#contact" onClick={go('/#contact')} className="flex w-full justify-center bg-ink px-5 py-3.5 font-mono text-[0.8rem] tracking-[0.04em] text-paper">
-              Get in touch
-            </a>
-          </li>
-        </ul>
-      </div>
     </header>
   )
 }

@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { BottomNav } from '@/components/layout/BottomNav'
 import { BackToTop } from '@/components/ui/BackToTop'
 import { Home } from '@/pages/Home'
 import { CaseStudy } from '@/pages/CaseStudy'
@@ -29,6 +30,7 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
+      <BottomNav />
     </>
   )
 }
