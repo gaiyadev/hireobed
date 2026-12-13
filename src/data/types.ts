@@ -69,6 +69,8 @@ export interface Capability {
   summary: string
   practice: string[]
   tools: string[]
+  /** Tools by kind, for a discipline shown as its own labelled block. */
+  groups?: Array<[string, string[]]>
 }
 
 export interface Article {
