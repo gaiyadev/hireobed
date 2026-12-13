@@ -15,7 +15,7 @@ const sectionHeights: Record<string, [number, number]> = {
   work: [6000, 3420],
   writing: [3130, 2160],
   experience: [2850, 1820],
-  expertise: [1480, 840],
+  expertise: [1960, 1060],
   contact: [1460, 1100],
 }
 
