@@ -35,7 +35,7 @@ export const caseStudies: CaseStudy[] = [
       ['tradeoffs', 'What it costs'],
     ],
     context: [
-      'Zuka is a money assistant inside WhatsApp. People check balances and recent activity, pull up receipts, pay bills, and send or receive money by chatting. The accounts and payment services behind it belong to partner financial institutions.',
+      'Zuka is a money assistant inside WhatsApp. People check balances and recent activity, pull up receipts, buy airtime, pay electricity and TV bills, and send or receive money by chatting. The accounts and payment services behind it belong to partner financial institutions.',
       'It was in early access in Nigeria while I worked on it, as a senior software engineer on contract with Zuka Solutions.',
     ],
     problem: [
@@ -44,7 +44,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     responsibility: [
       'The transfer flow, which requires review and approval before any money moves.',
-      'Bill payments, from the chat.',
+      'Bill payments from the chat: airtime, electricity and TV subscriptions.',
       'Status tracking that stops duplicate sends.',
       'Identity verification and onboarding, outside the chat.',
     ],
