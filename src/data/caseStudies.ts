@@ -250,14 +250,14 @@ export const caseStudies: CaseStudy[] = [
     number: '04',
     kicker: 'Real estate platform',
     company: 'Propmo',
-    companyUrl: 'https://propmo.vercel.app/',
-    live: 'https://propmo.vercel.app/',
+    companyUrl: 'https://www.propmo.ng/',
+    live: 'https://www.propmo.ng/',
     title: 'One record for a property, from sale to levy',
     dek: 'The backend for a platform that gives property developers, managers and owners one shared system, in place of paper, email threads and WhatsApp groups.',
     role: 'Backend Engineer (Contract)',
     period: '2026 – Present',
     stack: ['Laravel', 'PHP', 'PostgreSQL', 'Redis', 'Next.js', 'React', 'React Native'],
-    image: { src: '/projects/propmo.jpg', src2x: '/projects/propmo@2x.jpg', caption: 'propmo.vercel.app, the public homepage.' },
+    image: { src: '/projects/propmo.jpg', src2x: '/projects/propmo@2x.jpg', caption: 'propmo.ng, the public homepage.' },
     teaser:
       'One data model behind three workspaces, a contract engine with section-level amendments and an audit trail, and payment verification that says exactly why a payment was rejected.',
     sections: [

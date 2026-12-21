@@ -200,7 +200,7 @@ export const projects: Project[] = [
   {
     slug: "propmo",
     image: "/projects/propmo.jpg",
-    live: "https://propmo.vercel.app/",
+    live: "https://www.propmo.ng/",
     name: "Propmo",
     tagline:
       "One platform for developers, property managers, and property owners.",
