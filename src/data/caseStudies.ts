@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ['WhatsApp API', 'FastAPI', 'Node.js', 'Fastify', 'Spring Boot', 'React', 'Go'],
     image: { src: '/projects/zuka.jpg', src2x: '/projects/zuka@2x.jpg', caption: 'getzuka.ai, the public homepage.' },
     teaser:
-      'Review-and-approve transfer flows, status tracking so a repeated message can’t send money twice, and identity verification kept out of the chat.',
+      'Review-and-approve transfer flows, bill payments, status tracking so a repeated message can’t send money twice, and identity verification kept out of the chat.',
     sections: [
       ['problem', 'The risk'],
       ['context', 'Context'],
@@ -35,7 +35,7 @@ export const caseStudies: CaseStudy[] = [
       ['tradeoffs', 'What it costs'],
     ],
     context: [
-      'Zuka is a money assistant inside WhatsApp. People check balances and recent activity, pull up receipts, and send or receive money by chatting. The accounts and payment services behind it belong to partner financial institutions.',
+      'Zuka is a money assistant inside WhatsApp. People check balances and recent activity, pull up receipts, pay bills, and send or receive money by chatting. The accounts and payment services behind it belong to partner financial institutions.',
       'It was in early access in Nigeria while I worked on it, as a senior software engineer on contract with Zuka Solutions.',
     ],
     problem: [
@@ -44,6 +44,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     responsibility: [
       'The transfer flow, which requires review and approval before any money moves.',
+      'Bill payments, from the chat.',
       'Status tracking that stops duplicate sends.',
       'Identity verification and onboarding, outside the chat.',
     ],
